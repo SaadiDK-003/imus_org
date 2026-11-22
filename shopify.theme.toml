@@ -1,0 +1,6 @@
+[environments.development]
+store = "imusorganics-1jg50cri.myshopify.com"
+
+[environments.preview]
+store = "imusorganics-1jg50cri.myshopify.com"
+theme = "191010472178"

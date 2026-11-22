@@ -1,0 +1,42 @@
+{% assign logo_count = 0 %}{% capture logos %}{% for block in section.blocks %}{% capture image %}{% render 'ts-media', image: block.settings.image, fallback: block.settings.fallback, alt: block.settings.name, width: 220, height: 100 %}{% endcapture %}{% assign image = image | strip %}{% if image != blank %}{% assign logo_count = logo_count | plus: 1 %}<div {{ block.shopify_attributes }}>{{ image }}</div>{% endif %}{% endfor %}{% endcapture %}{% assign logos = logos | strip %}
+{% if logos != blank %}<div class="logo-strip full-width" style="--logo-columns:{{ logo_count | at_most: 6 }};--logo-columns-mobile:{{ logo_count | at_most: 3 }}"><div class="container">{{ logos }}</div></div>{% elsif request.design_mode %}<div class="container editor-placeholder">Add a brand image to show this section.</div>{% endif %}
+{% schema %}
+{
+  "name": "Brand logo strip",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Brand logo strip"
+    }
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Brand logo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Brand name",
+          "default": "Perfume collection"
+        },
+        {
+          "type": "header",
+          "content": "Logo image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "fallback",
+          "label": "Default asset"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

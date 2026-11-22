@@ -1,0 +1,184 @@
+{% assign slide_count = 0 %}{% assign has_heading = false %}
+{% capture slides %}{% for block in section.blocks %}
+  {% liquid
+    assign loading = 'lazy'
+    assign priority = 'low'
+    if slide_count == 0
+      assign loading = 'eager'
+      assign priority = 'high'
+    endif
+
+    assign desktop_image = block.settings.image
+    assign desktop_asset = block.settings.fallback
+    assign mobile_image = block.settings.mobile_image
+    assign mobile_asset = block.settings.mobile_fallback
+    if desktop_image == blank and desktop_asset == blank
+      assign desktop_image = mobile_image
+      assign desktop_asset = mobile_asset
+    endif
+    assign has_image = false
+    if desktop_image != blank or desktop_asset != blank
+      assign has_image = true
+    endif
+  %}
+  {% capture content %}
+    {% if block.settings.eyebrow != blank %}<p class="eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+    {% if block.settings.heading != blank %}{% unless has_heading %}<h1 class="hero-title">{{ block.settings.heading | escape | newline_to_br }}</h1>{% assign has_heading = true %}{% else %}<h2 class="hero-title">{{ block.settings.heading | escape | newline_to_br }}</h2>{% endunless %}{% endif %}
+    {% if block.settings.label != blank %}<a class="button" href="{{ block.settings.link | default: routes.all_products_collection_url }}">{{ block.settings.label | escape }}</a>{% endif %}
+  {% endcapture %}{% assign content = content | strip %}
+  {% if has_image or content != blank %}
+    <div class="hero__slide{% if slide_count == 0 %} is-active{% endif %}{% unless has_image %} hero__slide--text-only{% endunless %}" data-slide role="group" aria-label="Slide {{ slide_count | plus: 1 }}" {% unless slide_count == 0 %}inert{% endunless %} {{ block.shopify_attributes }}>
+      {% if has_image %}
+        <picture class="hero__media">
+          {% if mobile_image != blank and mobile_image != desktop_image %}
+            {% assign mobile_width = mobile_image.width | at_most: 960 %}
+            <source media="(max-width: 749px)" sizes="100vw" srcset="{% if mobile_width > 480 %}{{ mobile_image | image_url: width: 480 }} 480w, {% endif %}{{ mobile_image | image_url: width: mobile_width }} {{ mobile_width }}w">
+          {% elsif desktop_image == blank and mobile_asset != blank and mobile_asset != desktop_asset %}
+            <source media="(max-width: 749px)" srcset="{{ mobile_asset | asset_url }}">
+          {% endif %}
+          {% if desktop_image != blank %}
+            {% assign image_alt = desktop_image.alt | default: '' %}
+            {{ desktop_image | image_url: width: 1920 | image_tag: widths: '480, 640, 960, 1200, 1600, 1920', sizes: '100vw', alt: image_alt, loading: loading, fetchpriority: priority }}
+          {% else %}
+            <img src="{{ desktop_asset | asset_url }}" alt="" width="1920" height="750" loading="{{ loading }}" fetchpriority="{{ priority }}">
+          {% endif %}
+        </picture>
+      {% endif %}
+      {% if content != blank %}<div class="container hero__content">{{ content }}</div>{% endif %}
+    </div>{% assign slide_count = slide_count | plus: 1 %}
+  {% endif %}
+{% endfor %}{% endcapture %}
+{% if slide_count > 0 %}
+<div class="hero full-width" data-slideshow data-autoplay="{{ section.settings.autoplay }}" data-slide-interval="{{ section.settings.interval }}" aria-roledescription="carousel" aria-label="Featured categories">
+  <div class="hero__slides">{{ slides }}</div>
+  {% if slide_count > 1 %}
+    {% liquid
+      assign show_play_pause = false
+      if section.settings.autoplay and section.settings.show_play_pause_button
+        assign show_play_pause = true
+      endif
+    %}
+    {% if section.settings.show_navigation %}<button type="button" class="hero-arrow hero-arrow--previous" data-slide-step="-1" aria-label="Previous slide">{% render 'ts-icon', name: 'chevron' %}</button><button type="button" class="hero-arrow hero-arrow--next" data-slide-step="1" aria-label="Next slide">{% render 'ts-icon', name: 'chevron' %}</button>{% endif %}
+    {% if section.settings.show_navigation or show_play_pause %}<div class="hero-dots">
+      {% if section.settings.show_navigation %}{% for number in (1..slide_count) %}<button type="button" data-slide-to="{{ forloop.index0 }}" aria-label="Go to slide {{ number }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}{% endif %}
+      {% if show_play_pause %}<button type="button" class="slideshow-pause" data-slideshow-pause aria-label="Pause slideshow"><span data-slideshow-pause-icon>{% render 'ts-icon', name: 'pause' %}</span><span data-slideshow-play-icon hidden>{% render 'ts-icon', name: 'play' %}</span></button>{% endif %}
+    </div>{% endif %}
+  {% endif %}
+</div>{% elsif request.design_mode %}<div class="container editor-placeholder">Add an image or text to a slide.</div>{% endif %}
+{% schema %}
+{
+  "name": "Hero slideshow",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Playback"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Automatically rotate slides",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "Seconds between slides",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_play_pause_button",
+      "label": "Show play/pause button",
+      "default": true,
+      "visible_if": "{{ section.settings.autoplay }}"
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "Show slide arrows and dots",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero slideshow"
+    }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Slide text"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "default": "PLANT OILS"
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Botanical Oils\nfor Everyday Care"
+        },
+        {
+          "type": "header",
+          "content": "Desktop image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop image"
+        },
+        {
+          "type": "text",
+          "id": "fallback",
+          "label": "Default desktop asset",
+          "default": "imus-hero-oil.webp"
+        },
+        {
+          "type": "header",
+          "content": "Mobile image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image"
+        },
+        {
+          "type": "text",
+          "id": "mobile_fallback",
+          "label": "Default mobile asset",
+          "default": "imus-hero-oil-mobile.webp"
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Button text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

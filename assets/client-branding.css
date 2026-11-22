@@ -1,0 +1,139 @@
+.client-branding {
+  --ink: #172e20;
+  --muted: #526759;
+  --line: #dce7d7;
+  --pale: #f1f6eb;
+  --brand-orange: #b84b0b;
+  --brand-orange-hover: #91390a;
+  --brand-light: var(--brand-highlight, #efa249);
+  background: #fffefa;
+}
+
+.client-branding .announcement {
+  background: var(--brand-footer, #123b2b);
+  color: #f7f9ee;
+}
+
+.client-branding .site-header {
+  background: var(--brand-header, #fffefa);
+  border-bottom-color: var(--line);
+}
+
+.client-branding .site-header .wordmark {
+  justify-self: center;
+}
+
+.site-header .wordmark > .brand-logo {
+  display: block;
+  width: 82px;
+  height: 82px;
+  max-height: none;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.client-branding .site-header__inner {
+  min-height: 94px;
+  padding-block: 6px;
+}
+
+.client-branding .hero__content .button,
+.client-branding .promotion__content .button {
+  background: var(--brand-orange);
+  border-color: var(--brand-orange);
+  color: #fff;
+}
+
+.client-branding .hero__content .button:hover,
+.client-branding .promotion__content .button:hover {
+  background: var(--brand-orange-hover);
+  border-color: var(--brand-orange-hover);
+}
+
+.client-branding .logo-strip {
+  background: #e7f1df;
+}
+
+.client-branding .testimonials,
+.client-branding .breadcrumbs,
+.client-branding .predictive-result:hover,
+.client-branding .predictive-result:focus-visible {
+  background: var(--pale);
+}
+
+.client-branding .site-footer {
+  background: var(--brand-footer, #123b2b);
+  color: #d8e6da;
+}
+
+.footer-logo > .brand-logo {
+  display: block;
+  width: 110px;
+  height: 110px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.client-branding .site-footer h2 {
+  color: #fcfbf1;
+}
+
+.client-branding .site-footer a:hover {
+  color: var(--brand-light);
+}
+
+.client-branding .site-footer :focus-visible {
+  outline-color: var(--brand-light);
+}
+
+.client-branding .site-footer .email-input {
+  border-color: #93ad9b;
+  background: #ffffff08;
+}
+
+.client-branding .site-footer .email-input input {
+  color: #fff;
+}
+
+.client-branding .site-footer .email-input input::placeholder,
+.client-branding .footer-locale select {
+  color: #d8e6da;
+}
+
+.client-branding .site-footer .email-input button {
+  color: var(--brand-light);
+}
+
+.client-branding .social-links a,
+.client-branding .social-links button {
+  background: #1c503a;
+  color: #fff;
+  border: 1px solid #5a876b;
+}
+
+.client-branding .social-links a:hover,
+.client-branding .social-links button:hover {
+  background: var(--brand-light);
+  color: #172e20;
+}
+
+.client-branding .footer-bottom-wrap {
+  border-color: #ffffff30;
+}
+
+@media (max-width: 749px) {
+  .client-branding .site-header__inner {
+    min-height: 72px;
+  }
+
+  .site-header .wordmark > .brand-logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .client-branding .hero__content {
+    background: var(--pale);
+  }
+}

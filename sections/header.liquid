@@ -1,0 +1,84 @@
+{% if section.settings.show_announcement %}{% if section.settings.announcement != blank or section.settings.store_label != blank or section.settings.email != blank %}<div class="announcement full-width"><div class="announcement__inner">{% if section.settings.announcement != blank %}<p>{{ section.settings.announcement | escape }}</p>{% endif %}{% if section.settings.store_label != blank or section.settings.email != blank %}<div>{% if section.settings.store_label != blank %}<a href="{{ section.settings.store_link | default: '/pages/contact-us' }}">{% render 'ts-icon', name: 'pin' %} {{ section.settings.store_label | escape }}</a>{% endif %}{% if section.settings.email != blank %}<a href="mailto:{{ section.settings.email | escape }}">{% render 'ts-icon', name: 'mail' %} {{ section.settings.email | escape }}</a>{% endif %}</div>{% endif %}</div></div>{% endif %}{% endif %}
+<header class="site-header full-width" data-sticky-header="{{ section.settings.sticky_header | default: 'default' }}"><div class="site-header__inner">
+<button type="button" class="icon-button mobile-menu-button" data-open-dialog="MobileMenu" aria-controls="MobileMenu" aria-label="Open menu">{% render 'ts-icon', name: 'menu' %}</button>
+<nav class="desktop-nav" aria-label="Main navigation">{% render 'ts-navigation', menu: section.settings.menu %}</nav>
+<a class="wordmark" href="{{ routes.root_url }}" aria-label="Imus Organics home">{% if section.settings.logo != blank %}{{ section.settings.logo | image_url: width: 440 | image_tag: width: 220, alt: 'Imus Organics', loading: 'eager' }}{% else %}<img class="brand-logo" src="{{ 'imus-organics-logo.png' | asset_url }}" alt="Imus Organics" width="200" height="200" loading="eager" fetchpriority="high">{% endif %}</a>
+<div class="header-tools"><div class="predictive-search"><form action="{{ routes.search_url }}" method="get" role="search"><label class="visually-hidden" for="HeaderSearch">Search our store</label><input id="HeaderSearch" type="search" name="q" placeholder="Search our store" autocomplete="off" data-predictive-search role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="PredictiveResults"><input type="hidden" name="type" value="product"><button aria-label="Search">{% render 'ts-icon', name: 'search' %}</button></form><div id="PredictiveResults" class="predictive-results" role="region" aria-label="Search suggestions" hidden></div></div>
+<button class="icon-button mobile-search-toggle" data-open-dialog="MobileSearchDialog" aria-label="Open search">{% render 'ts-icon', name: 'search' %}</button><a class="icon-button account-link" href="{{ routes.account_url }}" aria-label="My account">{% render 'ts-icon', name: 'user' %}</a><a class="icon-button counter-link wishlist-link" href="{{ routes.root_url }}pages/wishlist" aria-label="Wishlist">{% render 'ts-icon', name: 'heart' %}<span data-wishlist-count>0</span></a><a class="icon-button counter-link" href="{{ routes.cart_url }}" data-cart-open aria-label="Shopping cart">{% render 'ts-icon', name: 'bag' %}<span data-cart-count>{{ cart.item_count }}</span></a></div>
+</div></header>
+<dialog class="mobile-search-dialog dialog" id="MobileSearchDialog" aria-label="Search our store"><div class="drawer-heading"><h2>Search our store</h2><button class="icon-button" data-dialog-close aria-label="Close search">{% render 'ts-icon', name: 'close' %}</button></div><div class="predictive-search"><form action="{{ routes.search_url }}" method="get" role="search"><label class="visually-hidden" for="MobilePredictiveSearch">Search our store</label><input id="MobilePredictiveSearch" type="search" name="q" placeholder="Search our store" autocomplete="off" data-predictive-search role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="MobilePredictiveResults" autofocus><input type="hidden" name="type" value="product"><button aria-label="Search">{% render 'ts-icon', name: 'search' %}</button></form><div id="MobilePredictiveResults" class="predictive-results" role="region" aria-label="Search suggestions" hidden></div></div></dialog>
+<dialog class="mobile-menu dialog" id="MobileMenu" aria-label="Navigation"><div class="drawer-heading"><h2>Explore Imus Organics</h2><button class="icon-button" data-dialog-close aria-label="Close menu">{% render 'ts-icon', name: 'close' %}</button></div><form action="{{ routes.search_url }}" method="get" role="search" class="mobile-search"><label class="visually-hidden" for="MobileSearch">Search our store</label><input id="MobileSearch" type="search" name="q" placeholder="Search our store" required><button aria-label="Search">{% render 'ts-icon', name: 'search' %}</button></form><nav aria-label="Mobile navigation">{% render 'ts-navigation', menu: section.settings.menu %}</nav><a class="button button--outline" href="{{ routes.account_url }}">My account</a></dialog>
+{% schema %}
+{
+  "name": "Header and announcement",
+  "class": "site-header-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Announcement bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement",
+      "label": "Announcement",
+      "default": "Order Online \u00b7 Discover Your Signature Scent"
+    },
+    {
+      "type": "text",
+      "id": "store_label",
+      "label": "Store link text",
+      "default": "Find a Store"
+    },
+    {
+      "type": "url",
+      "id": "store_link",
+      "label": "Store link"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Contact email"
+    },
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu"
+    },
+    {
+      "type": "select",
+      "id": "sticky_header",
+      "label": "Sticky header",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "always",
+          "label": "Always sticky"
+        },
+        {
+          "value": "scroll-up",
+          "label": "Sticky when scrolling up"
+        }
+      ],
+      "default": "default"
+    }
+  ]
+}
+{% endschema %}
