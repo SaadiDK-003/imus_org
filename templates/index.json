@@ -13,8 +13,8 @@
             "heading": "Botanical Oils\nfor Everyday Care",
             "fallback": "imus-hero-oil.webp",
             "mobile_fallback": "imus-hero-oil-mobile.webp",
-            "label": "",
-            "link": ""
+            "label": "Shop now",
+            "link": "/collections/all"
           }
         },
         "1": {
@@ -24,8 +24,8 @@
             "heading": "Herbal Powders\nfor Daily Rituals",
             "fallback": "imus-hero-herbal.webp",
             "mobile_fallback": "imus-hero-herbal-mobile.webp",
-            "label": "",
-            "link": ""
+            "label": "Shop now",
+            "link": "/collections/all"
           }
         },
         "2": {
@@ -35,8 +35,8 @@
             "heading": "Botanical Care\nfor Your Skin",
             "fallback": "imus-hero-skin-care.webp",
             "mobile_fallback": "imus-hero-skin-care-mobile.webp",
-            "label": "",
-            "link": ""
+            "label": "Shop now",
+            "link": "/collections/all"
           }
         }
       },
