@@ -1,10 +1,10 @@
 {% capture heading %}{% render 'ts-section-heading', heading: section.settings.heading, eyebrow: section.settings.eyebrow, class: 'video-feature__content', eyebrow_class: 'video-feature__eyebrow' %}{% endcapture %}{% assign heading = heading | strip %}
 {% capture poster %}{% render 'ts-media', image: section.settings.image, fallback: section.settings.fallback, width: 1600, height: 550, alt: section.settings.heading, sizes: '(min-width: 990px) 76vw, 100vw' %}{% endcapture %}{% assign poster = poster | strip %}
 {% if heading != blank or poster != blank or section.settings.video_url != blank %}
-<div class="video-feature full-width"><div class="container">{{ heading }}{% if poster != blank or section.settings.video_url != blank %}<div class="video-feature__poster">{% if poster != blank %}<div class="video-feature__image">{{ poster }}</div>{% endif %}{% if section.settings.video_url != blank %}<button type="button" class="play-button" data-video-url="{{ section.settings.video_url | escape }}" aria-label="Play fragrance film" aria-expanded="false" aria-controls="VideoPlayer-{{ section.id }}" data-video-player-id="VideoPlayer-{{ section.id }}">{% render 'ts-icon', name: 'play' %}</button>{% endif %}</div>{% endif %}</div></div>{% endif %}
+<div class="video-feature full-width"><div class="container">{{ heading }}{% if poster != blank or section.settings.video_url != blank %}<div class="video-feature__poster">{% if poster != blank %}<div class="video-feature__image">{{ poster }}</div>{% endif %}{% if section.settings.video_url != blank %}<button type="button" class="play-button" data-video-url="{{ section.settings.video_url | escape }}" aria-label="Play brand video" aria-expanded="false" aria-controls="VideoPlayer-{{ section.id }}" data-video-player-id="VideoPlayer-{{ section.id }}">{% render 'ts-icon', name: 'play' %}</button>{% endif %}</div>{% endif %}</div></div>{% endif %}
 {% schema %}
 {
-  "name": "Signature video",
+  "name": "Brand video",
   "settings": [
     {
       "type": "header",
@@ -14,13 +14,13 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
-      "default": "Your Signature Scent"
+      "default": "Everyday Care From Nature"
     },
     {
       "type": "textarea",
       "id": "heading",
       "label": "Heading",
-      "default": "Find The Perfect Perfume To\nExpress Your Unique Style."
+      "default": "Discover Herbs for\nYour Everyday Rituals"
     },
     {
       "type": "header",
@@ -29,8 +29,7 @@
     {
       "type": "text",
       "id": "video_url",
-      "label": "YouTube or Vimeo embed URL",
-      "default": "https://www.youtube-nocookie.com/embed/_9VUPq3SxOc"
+      "label": "YouTube or Vimeo embed URL"
     },
     {
       "type": "image_picker",
@@ -40,13 +39,12 @@
     {
       "type": "text",
       "id": "fallback",
-      "label": "Default poster asset",
-      "default": "ref-Untitled-1.png"
+      "label": "Default poster asset"
     }
   ],
   "presets": [
     {
-      "name": "Signature video"
+      "name": "Brand video"
     }
   ]
 }

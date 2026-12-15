@@ -1,0 +1,578 @@
+[
+  {
+    "title": "Neem Powder",
+    "handle": "neem-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 300,
+        "sku": "IMUS-NEEM-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "IMUS Organics Neem Powder-2.png",
+    "asset": "imus-product-neem-powder.webp"
+  },
+  {
+    "title": "Beetroot Powder",
+    "handle": "beetroot-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 600,
+        "sku": "IMUS-BEETROOT-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": null,
+    "asset": null
+  },
+  {
+    "title": "Rose Petal Powder",
+    "handle": "rose-petal-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 300,
+        "sku": "IMUS-ROSE-PETAL-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Rose Petal Powder in Warm Sunlight-4.png",
+    "asset": "imus-product-rose-petal-powder.webp"
+  },
+  {
+    "title": "Orange Peel Powder",
+    "handle": "orange-peel-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 400,
+        "sku": "IMUS-ORANGE-PEEL-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "IMUS Organics orange peel powder still life-3.png",
+    "asset": "imus-product-orange-peel-powder.webp"
+  },
+  {
+    "title": "Besan (Gram Flour) Powder",
+    "handle": "besan-gram-flour-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 300,
+        "sku": "IMUS-BESAN-GRAM-FLOUR-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Besan Gram Flour Premium Product Hero-3.png",
+    "asset": "imus-product-besan-gram-flour-powder.webp"
+  },
+  {
+    "title": "Masoor Daal Powder",
+    "handle": "masoor-daal-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 300,
+        "sku": "IMUS-MASOOR-DAAL-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Masoor Daal Powder Studio Showcase-2.png",
+    "asset": "imus-product-masoor-daal-powder.webp"
+  },
+  {
+    "title": "Mulethi Powder",
+    "handle": "mulethi-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 400,
+        "sku": "IMUS-MULETHI-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": null,
+    "asset": null
+  },
+  {
+    "title": "Gul-e-Anar Powder",
+    "handle": "gul-e-anar-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 500,
+        "sku": "IMUS-GUL-E-ANAR-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Gul-e-Anar Powder Botanical Still Life-3.png",
+    "asset": "imus-product-gul-e-anar-powder.webp"
+  },
+  {
+    "title": "Multani Mitti",
+    "handle": "multani-mitti",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 150,
+        "sku": "IMUS-MULTANI-MITTI-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Multani Mitti in Earthy Light-2.png",
+    "asset": "imus-product-multani-mitti.webp"
+  },
+  {
+    "title": "Amba Haldi (Wild Turmeric)",
+    "handle": "amba-haldi-wild-turmeric",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 500,
+        "sku": "IMUS-AMBA-HALDI-WILD-TURMERIC-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Amba Haldi wild turmeric pouch-1.png",
+    "asset": "imus-product-amba-haldi-wild-turmeric.webp"
+  },
+  {
+    "title": "Eggshell Powder",
+    "handle": "eggshell-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 300,
+        "sku": "IMUS-EGGSHELL-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Premium eggshell powder skincare pouch-2.png",
+    "asset": "imus-product-eggshell-powder.webp"
+  },
+  {
+    "title": "Oats Powder",
+    "handle": "oats-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 400,
+        "sku": "IMUS-OATS-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": null,
+    "asset": null
+  },
+  {
+    "title": "Urad Daal Powder",
+    "handle": "urad-daal-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 400,
+        "sku": "IMUS-URAD-DAAL-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Urad Daal Powder in Warm Sunlight-7.png",
+    "asset": "imus-product-urad-daal-powder.webp"
+  },
+  {
+    "title": "Manjistha Powder",
+    "handle": "manjistha-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 450,
+        "sku": "IMUS-MANJISTHA-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Manjistha Powder with Dried Roots-1.png",
+    "asset": "imus-product-manjistha-powder.webp"
+  },
+  {
+    "title": "Husn-e-Yousuf Powder",
+    "handle": "husn-e-yousuf-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 500,
+        "sku": "IMUS-HUSN-E-YOUSUF-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Husn-E-Yousuf organic beauty powder-1.png",
+    "asset": "imus-product-husn-e-yousuf-powder.webp"
+  },
+  {
+    "title": "Badam (Almond) Powder",
+    "handle": "badam-almond-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 600,
+        "sku": "IMUS-BADAM-ALMOND-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "IMUS Organics Badam Powder Still Life.png",
+    "asset": "imus-product-badam-almond-powder.webp"
+  },
+  {
+    "title": "Samandari Jhaag Powder",
+    "handle": "samandari-jhaag-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 500,
+        "sku": "IMUS-SAMANDARI-JHAAG-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "IMUS Organics Samandari Jhaag Powder-5.png",
+    "asset": "imus-product-samandari-jhaag-powder.webp"
+  },
+  {
+    "title": "Rice Powder",
+    "handle": "rice-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 200,
+        "sku": "IMUS-RICE-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "IMUS Organics Rice Powder on Travertine-3.png",
+    "asset": "imus-product-rice-powder.webp"
+  },
+  {
+    "title": "Safeda Kashgari",
+    "handle": "safeda-kashgari",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 350,
+        "sku": "IMUS-SAFEDA-KASHGARI-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Safeda Kashgari Spa Still Life-6.png",
+    "asset": "imus-product-safeda-kashgari.webp"
+  },
+  {
+    "title": "Green Gram (Moong) Powder",
+    "handle": "green-gram-moong-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 350,
+        "sku": "IMUS-GREEN-GRAM-MOONG-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Sunlit Green Gram Pouch Still Life-2.png",
+    "asset": "imus-product-green-gram-moong-powder.webp"
+  },
+  {
+    "title": "Moringa Powder",
+    "handle": "moringa-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 350,
+        "sku": "IMUS-MORINGA-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "IMUS Organics Moringa Powder Hero-1.png",
+    "asset": "imus-product-moringa-powder.webp"
+  },
+  {
+    "title": "Yellow Sandalwood Powder",
+    "handle": "yellow-sandalwood-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 990,
+        "sku": "IMUS-YELLOW-SANDALWOOD-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Sandalwood Powder Pouch in Earthy Light-8.png",
+    "asset": "imus-product-yellow-sandalwood-powder.webp"
+  },
+  {
+    "title": "Hibiscus Powder",
+    "handle": "hibiscus-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 450,
+        "sku": "IMUS-HIBISCUS-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "IMUS Hibiscus Flower Powder Still Life.png",
+    "asset": "imus-product-hibiscus-powder.webp"
+  },
+  {
+    "title": "Phitkri Powder",
+    "handle": "phitkri-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 200,
+        "sku": "IMUS-PHITKRI-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": null,
+    "asset": null
+  },
+  {
+    "title": "Aloe Vera Powder",
+    "handle": "aloe-vera-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 1999,
+        "sku": "IMUS-ALOE-VERA-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": null,
+    "asset": null
+  },
+  {
+    "title": "Lemon Peel Powder",
+    "handle": "lemon-peel-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 1499,
+        "sku": "IMUS-LEMON-PEEL-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": null,
+    "asset": null
+  },
+  {
+    "title": "Coffee Powder",
+    "handle": "coffee-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 1999,
+        "sku": "IMUS-COFFEE-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": null,
+    "asset": null
+  },
+  {
+    "title": "Milk Powder",
+    "handle": "milk-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 280,
+        "sku": "IMUS-MILK-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": null,
+    "asset": null
+  },
+  {
+    "title": "White Kaolin Clay",
+    "handle": "white-kaolin-clay",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 190,
+        "sku": "IMUS-WHITE-KAOLIN-CLAY-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": null,
+    "asset": null
+  },
+  {
+    "title": "Pink Kaolin Clay",
+    "handle": "pink-kaolin-clay",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 290,
+        "sku": "IMUS-PINK-KAOLIN-CLAY-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": null,
+    "asset": null
+  },
+  {
+    "title": "Gainda (Marigold) Powder",
+    "handle": "gainda-marigold-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 999,
+        "sku": "IMUS-GAINDA-MARIGOLD-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": "Gainda (Marigold) petal powder hero-1.png",
+    "asset": "imus-product-gainda-marigold-powder.webp"
+  },
+  {
+    "title": "Khus Powder",
+    "handle": "khus-powder",
+    "currency": "PKR",
+    "variants": [
+      {
+        "weight": "100 g",
+        "grams": 100,
+        "price": 899,
+        "sku": "IMUS-KHUS-POWDER-100G"
+      }
+    ],
+    "collections": [
+      "Herbs"
+    ],
+    "source_image": null,
+    "asset": null
+  }
+]

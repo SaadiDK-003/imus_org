@@ -144,7 +144,7 @@
         "type": "text",
         "id": "popup_heading",
         "label": "Newsletter popup heading",
-        "default": "Discover your next signature."
+        "default": "Discover the Imus Organics range."
       },
       {
         "type": "textarea",
@@ -241,13 +241,13 @@
         "type": "textarea",
         "id": "cart_empty_text",
         "label": "Text",
-        "default": "Find a fragrance that feels like you."
+        "default": "Explore herbs and powders for your everyday routine."
       },
       {
         "type": "text",
         "id": "cart_empty_button",
         "label": "Button text",
-        "default": "Explore perfumes"
+        "default": "Explore products"
       },
       {
         "type": "collection",

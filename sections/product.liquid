@@ -18,23 +18,24 @@
   "settings": [
     {
       "type": "header",
-      "content": "Variant swatches"
+      "content": "Inventory status"
     },
     {
-      "type": "product_list",
-      "id": "plain_swatch_products",
-      "label": "Products with plain color swatches",
-      "limit": 16
+      "type": "paragraph",
+      "content": "Stock comes from Products → Inventory in Shopify admin. Enable Track quantity for each variant and enter its actual available stock. Pages and quick view load current stock when opened."
     },
     {
-      "type": "header",
-      "content": "Stock display"
+      "type": "checkbox",
+      "id": "show_stock_status",
+      "label": "Show stock status",
+      "default": true
     },
     {
       "type": "checkbox",
       "id": "show_stock_quantity",
       "label": "Show exact quantity when stock is low",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.show_stock_status }}"
     },
     {
       "type": "range",
@@ -44,7 +45,40 @@
       "max": 100,
       "step": 1,
       "default": 20,
-      "info": "Show the quantity for tracked variants at or below this number. The stock bar fills relative to this threshold."
+      "info": "Show the remaining quantity when it is at or below this level.",
+      "visible_if": "{{ section.settings.show_stock_status and section.settings.show_stock_quantity }}"
+    },
+    {
+      "type": "header",
+      "content": "Stock bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock_bar",
+      "label": "Show stock bar",
+      "default": true,
+      "info": "Appears only for available variants with a positive tracked quantity."
+    },
+    {
+      "type": "range",
+      "id": "stock_bar_max",
+      "label": "Quantity represented by a full bar",
+      "min": 10,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "info": "Bar width = current tracked quantity ÷ this reference quantity, capped at 100%.",
+      "visible_if": "{{ section.settings.show_stock_bar }}"
+    },
+    {
+      "type": "header",
+      "content": "Variant swatches"
+    },
+    {
+      "type": "product_list",
+      "id": "plain_swatch_products",
+      "label": "Products with plain color swatches",
+      "limit": 16
     },
     {
       "type": "header",

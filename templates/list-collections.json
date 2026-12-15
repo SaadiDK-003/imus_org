@@ -1,7 +1,14 @@
 {
   "sections": {
     "main": {
-      "type": "collections"
+      "type": "collections",
+      "settings": {
+        "collections": [
+          "herbs",
+          "skin-care",
+          "hair-oil"
+        ]
+      }
     }
   },
   "order": [

@@ -76,7 +76,7 @@
   async function loadWishlist() {
     const grid = $('[data-wishlist-grid]'); if (!grid || grid.dataset.loaded) return;
     grid.dataset.loaded = 'true'; const status = $('[data-wishlist-status]');
-    if (wishlist.length) status.textContent = 'Loading your favourite fragrances…';
+    if (wishlist.length) status.textContent = 'Loading your favourite products…';
     let failures = 0;
     // A small worker pool avoids overwhelming storefront rendering.
     const queue = [...wishlist];
@@ -86,7 +86,7 @@
         try {
           const response = await fetch(`${root}products/${encodeURIComponent(handle)}?view=card`);
           if (response.status === 404) { wishlist = wishlist.filter(value => value !== handle); continue; }
-          if (!response.ok) throw new Error('Unable to load a fragrance.');
+          if (!response.ok) throw new Error('Unable to load a product.');
           const doc = new DOMParser().parseFromString(await response.text(),'text/html');
           const card = $('[data-product-handle]',doc);
           if (card && wishlist.includes(handle)) grid.append(card);
@@ -94,7 +94,7 @@
       }
     }));
     storage.set('twin-signature:wishlist', wishlist); syncWishlist();
-    status.textContent = failures ? 'Some fragrances could not be loaded. Please refresh to try again.' : '';
+    status.textContent = failures ? 'Some products could not be loaded. Please refresh to try again.' : '';
   }
   function renderCart(sections, cart) {
     let rendered = false;
@@ -202,14 +202,14 @@
         dialog.removeAttribute('aria-labelledby');
       });
     }
-    const status = document.createElement('p'); status.className = 'quick-view__status'; status.setAttribute('role','status'); status.textContent = 'Loading fragrance…';
+    const status = document.createElement('p'); status.className = 'quick-view__status'; status.setAttribute('role','status'); status.textContent = 'Loading product…';
     target.replaceChildren(status); target.dataset.state = 'loading'; target.setAttribute('aria-busy','true');
     dialog.removeAttribute('aria-labelledby'); target.scrollTop = 0; openDialog(dialog);
     try {
-      const response = await fetch(url,{signal:controller.signal}); if (!response.ok) throw new Error('This fragrance could not be loaded.');
+      const response = await fetch(url,{signal:controller.signal}); if (!response.ok) throw new Error('This product could not be loaded.');
       const doc = new DOMParser().parseFromString(await response.text(),'text/html');
       if (controller.signal.aborted || !dialog.open) return;
-      const product = $('[data-product-detail]',doc); if (!product) throw new Error('Open the product page to see this fragrance.');
+      const product = $('[data-product-detail]',doc); if (!product) throw new Error('Open the product page to see this product.');
       target.replaceChildren(prepareQuickView(product,url)); target.dataset.state = 'ready'; target.removeAttribute('aria-busy'); target.scrollTop = 0;
       dialog.setAttribute('aria-labelledby','QuickViewProductTitle'); syncWishlist();
       if (window.Shopify?.PaymentButton) window.Shopify.PaymentButton.init();
@@ -243,7 +243,7 @@
     if (target.matches('[data-cart-open]') && config.cartType !== 'page') { event.preventDefault(); openDialog($('#CartDrawer')); }
     if (target.matches('[data-wishlist-toggle]')) {
       const handle = target.dataset.wishlistToggle, saved = wishlist.includes(handle);
-      if (!saved && wishlist.length >= 50) return toast('Your wishlist is full. Remove a fragrance to save another.');
+      if (!saved && wishlist.length >= 50) return toast('Your wishlist is full. Remove a product to save another.');
       wishlist = saved ? wishlist.filter(value => value !== handle) : [...wishlist,handle]; storage.set('twin-signature:wishlist',wishlist); syncWishlist(); toast(saved ? 'Removed from your wishlist' : 'Saved to your wishlist');
     }
     if (target.matches('[data-quick-view]')) quickView(target.dataset.quickView);
@@ -282,7 +282,7 @@
         const poster = target.closest('.video-feature__poster'); if (!poster || poster.classList.contains('is-playing')) return;
         source.protocol = 'https:';
         source.searchParams.set('autoplay','1'); source.searchParams.set('mute','1'); source.searchParams.set('playsinline','1'); source.searchParams.set('rel','0');
-        const frame = document.createElement('iframe'); frame.id = target.dataset.videoPlayerId; frame.className = 'video-feature__player'; frame.src = source.href; frame.title = 'Imus Organics fragrance film'; frame.allow = 'autoplay; fullscreen; picture-in-picture'; frame.allowFullscreen = true;
+        const frame = document.createElement('iframe'); frame.id = target.dataset.videoPlayerId; frame.className = 'video-feature__player'; frame.src = source.href; frame.title = 'Imus Organics brand video'; frame.allow = 'autoplay; fullscreen; picture-in-picture'; frame.allowFullscreen = true;
         const close = makeCloseButton('Close video'); close.classList.add('video-feature__close'); close.dataset.videoClose = '';
         poster.append(frame,close); poster.classList.add('is-playing'); target.setAttribute('aria-expanded','true'); close.focus({preventScroll:true});
       } catch (error) { toast(error.message); }
@@ -340,12 +340,13 @@
     const inventory = JSON.parse($('[data-product-inventory]',scope)?.textContent || '{}')[variant?.id];
     const quantity = Number(inventory?.quantity || 0);
     const threshold = Math.max(1,Number(message.dataset.stockThreshold) || 20);
+    const barMax = Math.max(1,Number(message.dataset.stockBarMax) || 100);
     const trackedStock = Boolean(variant?.available && inventory?.tracked && quantity > 0);
-    message.textContent = !variant ? 'Unavailable' : !variant.available ? 'Out of stock!' : inventory?.tracked && quantity <= 0 ? 'Available to order' : trackedStock && message.dataset.showStockQuantity === 'true' && quantity <= threshold ? `Only ${quantity} ${quantity === 1 ? 'item' : 'items'} in stock!` : 'In stock · Ready to find your signature';
+    message.textContent = !variant ? 'Unavailable' : !variant.available ? 'Out of stock!' : !trackedStock ? 'Available to order' : message.dataset.showStockQuantity === 'true' && quantity <= threshold ? `Only ${quantity} ${quantity === 1 ? 'item' : 'items'} in stock!` : 'In stock';
     const track = $('[data-stock-progress-track]',scope);
-    if (track) track.hidden = !trackedStock;
+    if (track) track.hidden = !trackedStock || message.dataset.showStockBar !== 'true';
     const progress = $('[data-stock-progress]',scope);
-    if (progress) progress.style.width = `${trackedStock ? Math.min(100,quantity/threshold*100) : 0}%`;
+    if (progress) progress.style.width = `${trackedStock ? Math.min(100,quantity/barMax*100) : 0}%`;
   }
   function updateVariant(scope) {
     const variants = JSON.parse($('[data-product-json]',scope)?.textContent || '[]');

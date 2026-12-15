@@ -12,19 +12,42 @@
   {% if tab_count > 1 %}<div class="product-tabs" role="tablist" aria-label="{{ section.settings.heading | default: 'Featured collections' | escape }}">{{ tabs }}</div>{% endif %}
   {% assign panel_index = 0 %}
   {% for block in section.blocks %}{% assign group = block.settings.collection %}{% assign selected_products = block.settings.products | default: group.products %}
-    {% if selected_products != blank and block.settings.label != blank %}<div class="product-grid" {% if tab_count > 1 %}role="tabpanel" aria-labelledby="Tab-{{ section.id }}-{{ block.id }}"{% else %}role="group" aria-label="{{ block.settings.label | escape }}"{% endif %} id="Panel-{{ section.id }}-{{ block.id }}" {% unless panel_index == 0 %}hidden{% endunless %} {{ block.shopify_attributes }}>{% for item in selected_products limit: section.settings.limit %}{% render 'ts-product-card', product: item %}{% endfor %}</div>{% assign panel_index = panel_index | plus: 1 %}{% endif %}
+    {% if selected_products != blank and block.settings.label != blank %}
+      <div class="collection-products" {% if tab_count > 1 %}role="tabpanel" aria-labelledby="Tab-{{ section.id }}-{{ block.id }}"{% else %}role="group" aria-label="{{ block.settings.label | escape }}"{% endif %} id="Panel-{{ section.id }}-{{ block.id }}" {% unless panel_index == 0 %}hidden{% endunless %} {{ block.shopify_attributes }}>
+        <div class="product-grid">
+          {% for item in selected_products limit: section.settings.limit %}{% render 'ts-product-card', product: item %}{% endfor %}
+        </div>
+        {% if section.settings.show_view_all and group != blank %}
+          <div class="collection-products__footer">
+            <a class="button collection-products__link" href="{{ group.url }}">
+              <span class="collection-products__label">{{ block.settings.view_all_label | default: 'View all products' | escape }}</span>
+              {% render 'ts-icon', name: 'arrow' %}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+      {% assign panel_index = panel_index | plus: 1 %}
+    {% endif %}
   {% endfor %}
 </div>
 {% elsif request.design_mode %}<div class="container editor-placeholder">Add a tab with a label and products or a collection.</div>{% endif %}
 {% schema %}
 {
-  "name": "Best seller tabs",
+  "name": "Featured collections",
   "settings": [
+    {
+      "type": "header",
+      "content": "Section heading"
+    },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
       "default": "Our Best Sellers"
+    },
+    {
+      "type": "header",
+      "content": "Products"
     },
     {
       "type": "range",
@@ -34,11 +57,21 @@
       "max": 16,
       "step": 4,
       "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Collection button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show view all button",
+      "default": true
     }
   ],
   "presets": [
     {
-      "name": "Best seller tabs"
+      "name": "Featured collections"
     }
   ],
   "max_blocks": 5,
@@ -48,14 +81,18 @@
       "name": "Collection tab",
       "settings": [
         {
+          "type": "header",
+          "content": "Collection"
+        },
+        {
           "type": "text",
           "id": "label",
           "label": "Tab label",
-          "default": "Women"
+          "default": "Herbs"
         },
         {
           "type": "header",
-          "content": "Products"
+          "content": "Featured products"
         },
         {
           "type": "collection",
@@ -66,7 +103,19 @@
           "type": "product_list",
           "id": "products",
           "label": "Featured products (optional)",
-          "limit": 16
+          "limit": 16,
+          "info": "Leave empty to display products from the selected collection."
+        },
+        {
+          "type": "header",
+          "content": "Collection button"
+        },
+        {
+          "type": "text",
+          "id": "view_all_label",
+          "label": "Button text",
+          "default": "View all products",
+          "info": "The button opens the collection selected above."
         }
       ]
     }

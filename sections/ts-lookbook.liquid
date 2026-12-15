@@ -1,5 +1,5 @@
-{% assign starter_image = '' %}{% if section.settings.use_starter_image %}{% assign starter_image = 'ref-perfume-flowers-colored-background.jpg' %}{% endif %}
-{% capture image %}{% render 'ts-media', image: section.settings.image, fallback: starter_image, alt: 'Fragrance lookbook', width: 1500, height: 1000, sizes: '(min-width: 750px) 50vw, 100vw' %}{% endcapture %}{% assign image = image | strip %}
+{% assign starter_image = '' %}{% if section.settings.use_starter_image %}{% assign starter_image = 'imus-hero-herbal.webp' %}{% endif %}
+{% capture image %}{% render 'ts-media', image: section.settings.image, fallback: starter_image, alt: 'Product showcase', width: 1500, height: 1000, sizes: '(min-width: 750px) 50vw, 100vw' %}{% endcapture %}{% assign image = image | strip %}
 {% assign item_count = 0 %}{% for block in section.blocks %}{% if block.settings.product != blank %}{% assign item_count = item_count | plus: 1 %}{% endif %}{% endfor %}
 {% if image != blank or item_count > 0 %}
 <div class="container section-space lookbook-section">
@@ -33,7 +33,7 @@
       "type": "text",
       "id": "subtitle",
       "label": "Subtitle",
-      "default": "Each fragrance crafted to complement your unique essence"
+      "default": "Discover the Imus Organics range"
     },
     {
       "type": "header",

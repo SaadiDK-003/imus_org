@@ -43,7 +43,7 @@
         {% if giveaway.giveaway_show_image %}
           <div class="giveaway-visual">
             <img class="giveaway-logo" src="{{ 'imus-organics-logo.png' | asset_url }}" alt="Imus Organics" width="200" height="200" loading="lazy">
-            <div class="giveaway-photo">{% if giveaway.giveaway_image != blank %}{% render 'ts-media', image: giveaway.giveaway_image, alt: giveaway.giveaway_image.alt, width: 900, height: 1200, sizes: '(min-width: 750px) 350px, 100vw' %}{% else %}<img src="{{ 'ref-perfume-flowers-colored-background.jpg' | asset_img_url: '800x' }}" srcset="{{ 'ref-perfume-flowers-colored-background.jpg' | asset_img_url: '400x' }} 400w, {{ 'ref-perfume-flowers-colored-background.jpg' | asset_img_url: '800x' }} 800w" sizes="(min-width: 750px) 350px, 100vw" alt="" width="800" height="533" loading="lazy">{% endif %}</div>
+            <div class="giveaway-photo">{% if giveaway.giveaway_image != blank %}{% render 'ts-media', image: giveaway.giveaway_image, alt: giveaway.giveaway_image.alt, width: 900, height: 1200, sizes: '(min-width: 750px) 350px, 100vw' %}{% else %}<img src="{{ 'imus-hero-herbal.webp' | asset_img_url: '800x' }}" srcset="{{ 'imus-hero-herbal.webp' | asset_img_url: '400x' }} 400w, {{ 'imus-hero-herbal.webp' | asset_img_url: '800x' }} 800w" sizes="(min-width: 750px) 350px, 100vw" alt="" width="800" height="533" loading="lazy">{% endif %}</div>
             {% if giveaway.giveaway_image_caption != blank %}<p class="giveaway-caption">{{ giveaway.giveaway_image_caption | escape }}</p>{% endif %}
           </div>
         {% endif %}

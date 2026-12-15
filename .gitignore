@@ -16,3 +16,7 @@ node_modules/
 ## Release files
 release
 *.zip
+
+# Python generated files
+__pycache__/
+*.py[cod]

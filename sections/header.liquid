@@ -1,4 +1,4 @@
-{% if section.settings.show_announcement %}{% if section.settings.announcement != blank or section.settings.store_label != blank or section.settings.email != blank %}<div class="announcement full-width"><div class="announcement__inner">{% if section.settings.announcement != blank %}<p>{{ section.settings.announcement | escape }}</p>{% endif %}{% if section.settings.store_label != blank or section.settings.email != blank %}<div>{% if section.settings.store_label != blank %}<a href="{{ section.settings.store_link | default: '/pages/contact-us' }}">{% render 'ts-icon', name: 'pin' %} {{ section.settings.store_label | escape }}</a>{% endif %}{% if section.settings.email != blank %}<a href="mailto:{{ section.settings.email | escape }}">{% render 'ts-icon', name: 'mail' %} {{ section.settings.email | escape }}</a>{% endif %}</div>{% endif %}</div></div>{% endif %}{% endif %}
+{% if section.settings.show_announcement %}{% if section.settings.announcement != blank or section.settings.store_label != blank or section.settings.email != blank %}<div class="announcement full-width"><div class="announcement__inner">{% if section.settings.announcement != blank %}<p>{{ section.settings.announcement | escape }}</p>{% endif %}{% if section.settings.store_label != blank or section.settings.email != blank %}<div>{% if section.settings.store_label != blank %}<a href="{{ section.settings.store_link | default: '/pages/contact' }}">{% render 'ts-icon', name: 'pin' %} {{ section.settings.store_label | escape }}</a>{% endif %}{% if section.settings.email != blank %}<a href="mailto:{{ section.settings.email | escape }}">{% render 'ts-icon', name: 'mail' %} {{ section.settings.email | escape }}</a>{% endif %}</div>{% endif %}</div></div>{% endif %}{% endif %}
 <header class="site-header full-width" data-sticky-header="{{ section.settings.sticky_header | default: 'default' }}"><div class="site-header__inner">
 <button type="button" class="icon-button mobile-menu-button" data-open-dialog="MobileMenu" aria-controls="MobileMenu" aria-label="Open menu">{% render 'ts-icon', name: 'menu' %}</button>
 <nav class="desktop-nav" aria-label="Main navigation">{% render 'ts-navigation', menu: section.settings.menu %}</nav>
@@ -27,7 +27,7 @@
       "type": "text",
       "id": "announcement",
       "label": "Announcement",
-      "default": "Order Online \u00b7 Discover Your Signature Scent"
+      "default": "Order Online \u00b7 Discover Everyday Care From Nature"
     },
     {
       "type": "text",

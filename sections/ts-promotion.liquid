@@ -1,4 +1,4 @@
-{% assign starter_image = '' %}{% if section.settings.use_starter_image %}{% assign starter_image = 'ref-1443.jpg' %}{% endif %}
+{% assign starter_image = '' %}{% if section.settings.use_starter_image %}{% assign starter_image = 'imus-hero-herbal-mobile.webp' %}{% endif %}
 {% capture image %}{% render 'ts-media', image: section.settings.image, fallback: starter_image, alt: section.settings.heading, width: 1000, height: 800, sizes: '(min-width: 750px) 50vw, 100vw' %}{% endcapture %}{% assign image = image | strip %}
 {% capture content %}
   {% if section.settings.eyebrow != blank %}<p class="promotion__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
@@ -32,7 +32,7 @@
       "type": "textarea",
       "id": "text",
       "label": "Description",
-      "default": "Discover a considered collection of memorable fragrances. Beautifully crafted scents, selected to become a part of your everyday story."
+      "default": "Explore herbs and powders from the Imus Organics range."
     },
     {
       "type": "header",

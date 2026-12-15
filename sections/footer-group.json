@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "footer",
   "name": "t:general.footer",
@@ -25,7 +34,7 @@
         "giveaway": {
           "type": "giveaway",
           "settings": {
-            "giveaway_enabled": true,
+            "giveaway_enabled": false,
             "giveaway_preview": false,
             "giveaway_form_source": "shopify_forms",
             "giveaway_campaign": "signature-giveaway",
@@ -34,11 +43,11 @@
             "giveaway_delay": 8,
             "giveaway_repeat_days": "7",
             "giveaway_teaser": true,
-            "giveaway_teaser_label": "Win your signature",
-            "giveaway_eyebrow": "THE SIGNATURE GIVEAWAY",
-            "giveaway_heading": "Your next signature, on us.",
-            "giveaway_text": "A beautiful fragrance. A little everyday luxury. Enter for a chance to find your new signature scent.",
-            "giveaway_prize": "A signature scent, just for you.",
+            "giveaway_teaser_label": "Imus Organics updates",
+            "giveaway_eyebrow": "IMUS ORGANICS GIVEAWAY",
+            "giveaway_heading": "A gift from Imus Organics.",
+            "giveaway_text": "Sign up for updates from Imus Organics.",
+            "giveaway_prize": "An Imus Organics gift.",
             "giveaway_end": "",
             "giveaway_button": "Enter the giveaway",
             "giveaway_success_heading": "You\u2019re on the list.",
@@ -49,7 +58,7 @@
             "giveaway_terms_url": "",
             "giveaway_terms_label": "View giveaway rules",
             "giveaway_show_image": true,
-            "giveaway_image_caption": "Beyond fragrance."
+            "giveaway_image_caption": "Imus Organics"
           }
         }
       },
@@ -59,8 +68,8 @@
       ],
       "settings": {
         "information_menu": "imus-organics-information",
-        "description": "Imus Organics was founded on the belief that perfume is more than a finishing touch\u2014it's a personal expression of who you are.",
-        "newsletter_text": "Subscribe to our newsletter for new arrivals, fragrance stories, and special offers.",
+        "description": "Explore herbs, skin care powders and everyday care essentials from Imus Organics.",
+        "newsletter_text": "Subscribe for product updates, new arrivals and special offers.",
         "instagram": "",
         "facebook": "",
         "show_payment_icons": true,

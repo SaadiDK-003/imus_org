@@ -1,8 +1,8 @@
-{% render 'ts-breadcrumbs', title: 'Collections' %}<div class="container section-space"><h1 class="page-heading">Find Your Signature</h1><div class="collection-directory">{% for group in collections %}{% unless group.handle == 'all' %}<a href="{{ group.url }}" class="collection-banner">{% assign picture = group.image | default: group.products.first.featured_image %}{% render 'ts-media', image: picture, alt: group.title, width: 800, height: 800 %}<div><h2>{{ group.title | escape }}</h2><span>({{ group.products_count }})</span></div></a>{% endunless %}{% endfor %}</div></div>
+{% render 'ts-breadcrumbs', title: 'Collections' %}<div class="container section-space"><h1 class="page-heading">Explore Our Categories</h1><div class="collection-directory">{% assign selected_collections = section.settings.collections | default: collections %}{% for group in selected_collections %}{% unless group.handle == 'all' %}<a href="{{ group.url }}" class="collection-banner">{% assign picture = group.image | default: group.products.first.featured_image %}{% assign fallback = '' %}{% case group.handle %}{% when 'herbs' %}{% assign fallback = 'imus-hero-herbal-mobile.webp' %}{% when 'skin-care' %}{% assign fallback = 'imus-hero-skin-care-mobile.webp' %}{% when 'hair-oil' %}{% assign fallback = 'imus-hero-oil-mobile.webp' %}{% endcase %}{% render 'ts-media', image: picture, fallback: fallback, alt: group.title, width: 800, height: 800 %}<div><h2>{{ group.title | escape }}</h2><span>{% if group.products_count > 0 %}({{ group.products_count }}){% else %}Coming soon{% endif %}</span></div></a>{% endunless %}{% endfor %}</div></div>
 {% schema %}
 {
   "name": "Collection directory",
-  "settings": [],
+  "settings": [{"type": "collection_list", "id": "collections", "label": "Collections to display", "limit": 12}],
   "presets": [
     {
       "name": "Collection directory"

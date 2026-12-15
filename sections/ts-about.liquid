@@ -1,12 +1,12 @@
-{% render 'ts-breadcrumbs', title: page.title %}
-{% assign starter_image = '' %}{% if section.settings.use_starter_image %}{% assign starter_image = 'ref-259.jpg' %}{% endif %}
+{% if request.page_type == 'page' %}{% render 'ts-breadcrumbs', title: page.title %}{% endif %}
+{% assign starter_image = '' %}{% if section.settings.use_starter_image %}{% assign starter_image = 'imus-hero-herbal-mobile.webp' %}{% endif %}
 {% capture image %}{% render 'ts-media', image: section.settings.image, fallback: starter_image, alt: section.settings.heading, width: 1000, height: 900 %}{% endcapture %}{% assign image = image | strip %}
-{% capture content %}{% if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}{% if section.settings.heading != blank %}<h1>{{ section.settings.heading | escape }}</h1>{% endif %}{% assign story = section.settings.text | strip_html | strip %}{% if story != blank %}<div class="rte">{{ section.settings.text }}</div>{% endif %}{% if section.settings.label != blank %}<a href="{{ section.settings.link | default: routes.all_products_collection_url }}" class="button">{{ section.settings.label | escape }}</a>{% endif %}{% endcapture %}{% assign content = content | strip %}
+{% capture content %}{% if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}{% if section.settings.heading != blank %}{% if request.page_type == 'index' %}<h2>{{ section.settings.heading | escape }}</h2>{% else %}<h1>{{ section.settings.heading | escape }}</h1>{% endif %}{% endif %}{% assign story = section.settings.text | strip_html | strip %}{% if story != blank %}<div class="rte">{{ section.settings.text }}</div>{% endif %}{% if section.settings.label != blank %}<a href="{{ section.settings.link | default: routes.all_products_collection_url }}" class="button">{{ section.settings.label | escape }}</a>{% endif %}{% endcapture %}{% assign content = content | strip %}
 {% capture stats %}{% for block in section.blocks %}{% if block.settings.value != blank or block.settings.label != blank %}<div {{ block.shopify_attributes }}>{% if block.settings.value != blank %}<strong>{{ block.settings.value | escape }}</strong>{% endif %}{% if block.settings.label != blank %}<span>{{ block.settings.label | escape }}</span>{% endif %}</div>{% endif %}{% endfor %}{% endcapture %}{% assign stats = stats | strip %}
 {% if image != blank or content != blank or stats != blank %}<div class="container section-space">{% if image != blank or content != blank %}<div class="about-intro">{% if image != blank %}<div>{{ image }}</div>{% endif %}{% if content != blank %}<div>{{ content }}</div>{% endif %}</div>{% endif %}{% if stats != blank %}<div class="about-stats">{{ stats }}</div>{% endif %}</div>{% endif %}
 {% schema %}
 {
-  "name": "Our fragrance story",
+  "name": "Our brand story",
   "settings": [
     {
       "type": "header",
@@ -22,13 +22,13 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Perfume is more than a finishing touch. It\u2019s your signature."
+      "default": "Herbs for Your Everyday Rituals"
     },
     {
       "type": "richtext",
       "id": "text",
       "label": "Story",
-      "default": "<p>We believe the right fragrance can make an ordinary moment feel extraordinary. Imus Organics brings together considered scents for every mood, memory, and occasion.</p><p>Explore delicate florals, warm woods, and fresh everyday favourites. Your next signature is waiting.</p>"
+      "default": "<p>Imus Organics brings together herbs, powders and everyday care essentials.</p><p>Explore our herb powder range, including Neem, Rose Petal, Moringa and more. Browse each product for its price and available pack sizes.</p>"
     },
     {
       "type": "header",
@@ -63,7 +63,7 @@
   ],
   "presets": [
     {
-      "name": "Our fragrance story"
+      "name": "Our brand story"
     }
   ],
   "max_blocks": 4,

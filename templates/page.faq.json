@@ -6,29 +6,29 @@
         "0": {
           "type": "question",
           "settings": {
-            "question": "How do I choose the right perfume?",
-            "answer": "Start with notes you already love: fresh citrus, soft florals, or warm woods. Explore our fragrance collections and contact us if you would like help narrowing down your favourites."
+            "question": "What pack size is available?",
+            "answer": "Our powders are currently available in 100 g packs. Each product page shows its price and available weight options."
           }
         },
         "1": {
           "type": "question",
           "settings": {
-            "question": "How should I store my perfume?",
-            "answer": "Keep your perfume in a cool, dry place away from direct sunlight and heat. Close the cap after each use to help preserve the fragrance."
+            "question": "How should I store my powder?",
+            "answer": "Keep the pouch tightly closed in a cool, dry place away from moisture and direct sunlight. Follow any storage instructions on the product label."
           }
         },
         "2": {
           "type": "question",
           "settings": {
-            "question": "What is the difference between perfume sizes?",
-            "answer": "The fragrance stays the same; choose a smaller bottle for travel or a larger bottle for your everyday signature. Available sizes are shown on each product page."
+            "question": "Where can I find product information?",
+            "answer": "Check the product description, pack size and label before ordering. Contact us if you need more information about a particular powder."
           }
         },
         "3": {
           "type": "question",
           "settings": {
-            "question": "Where can I find delivery and return information?",
-            "answer": "Visit our Shipping & Returns page for current information, or send us a message with your order details."
+            "question": "How can I ask about delivery or an order?",
+            "answer": "Contact our team with the product name or your order number for help with delivery and order questions."
           }
         }
       },
@@ -37,7 +37,12 @@
         "1",
         "2",
         "3"
-      ]
+      ],
+      "settings": {
+        "heading": "About Our Products",
+        "help_text": "Our team can help with product details and order questions.",
+        "help_link": "/pages/contact"
+      }
     }
   },
   "order": [
