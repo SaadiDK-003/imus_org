@@ -7,8 +7,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 300,
-        "sku": "IMUS-NEEM-POWDER-100G"
+        "price": 400,
+        "sku": "IMUS-NEEM-POWDER-100G",
+        "base_price": 300
       }
     ],
     "collections": [
@@ -25,8 +26,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 600,
-        "sku": "IMUS-BEETROOT-POWDER-100G"
+        "price": 700,
+        "sku": "IMUS-BEETROOT-POWDER-100G",
+        "base_price": 600
       }
     ],
     "collections": [
@@ -43,8 +45,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 300,
-        "sku": "IMUS-ROSE-PETAL-POWDER-100G"
+        "price": 400,
+        "sku": "IMUS-ROSE-PETAL-POWDER-100G",
+        "base_price": 300
       }
     ],
     "collections": [
@@ -61,8 +64,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 400,
-        "sku": "IMUS-ORANGE-PEEL-POWDER-100G"
+        "price": 500,
+        "sku": "IMUS-ORANGE-PEEL-POWDER-100G",
+        "base_price": 400
       }
     ],
     "collections": [
@@ -79,8 +83,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 300,
-        "sku": "IMUS-BESAN-GRAM-FLOUR-POWDER-100G"
+        "price": 400,
+        "sku": "IMUS-BESAN-GRAM-FLOUR-POWDER-100G",
+        "base_price": 300
       }
     ],
     "collections": [
@@ -97,8 +102,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 300,
-        "sku": "IMUS-MASOOR-DAAL-POWDER-100G"
+        "price": 400,
+        "sku": "IMUS-MASOOR-DAAL-POWDER-100G",
+        "base_price": 300
       }
     ],
     "collections": [
@@ -115,8 +121,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 400,
-        "sku": "IMUS-MULETHI-POWDER-100G"
+        "price": 500,
+        "sku": "IMUS-MULETHI-POWDER-100G",
+        "base_price": 400
       }
     ],
     "collections": [
@@ -133,8 +140,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 500,
-        "sku": "IMUS-GUL-E-ANAR-POWDER-100G"
+        "price": 600,
+        "sku": "IMUS-GUL-E-ANAR-POWDER-100G",
+        "base_price": 500
       }
     ],
     "collections": [
@@ -151,8 +159,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 150,
-        "sku": "IMUS-MULTANI-MITTI-100G"
+        "price": 250,
+        "sku": "IMUS-MULTANI-MITTI-100G",
+        "base_price": 150
       }
     ],
     "collections": [
@@ -169,8 +178,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 500,
-        "sku": "IMUS-AMBA-HALDI-WILD-TURMERIC-100G"
+        "price": 600,
+        "sku": "IMUS-AMBA-HALDI-WILD-TURMERIC-100G",
+        "base_price": 500
       }
     ],
     "collections": [
@@ -187,8 +197,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 300,
-        "sku": "IMUS-EGGSHELL-POWDER-100G"
+        "price": 400,
+        "sku": "IMUS-EGGSHELL-POWDER-100G",
+        "base_price": 300
       }
     ],
     "collections": [
@@ -205,8 +216,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 400,
-        "sku": "IMUS-OATS-POWDER-100G"
+        "price": 500,
+        "sku": "IMUS-OATS-POWDER-100G",
+        "base_price": 400
       }
     ],
     "collections": [
@@ -223,8 +235,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 400,
-        "sku": "IMUS-URAD-DAAL-POWDER-100G"
+        "price": 500,
+        "sku": "IMUS-URAD-DAAL-POWDER-100G",
+        "base_price": 400
       }
     ],
     "collections": [
@@ -241,8 +254,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 450,
-        "sku": "IMUS-MANJISTHA-POWDER-100G"
+        "price": 550,
+        "sku": "IMUS-MANJISTHA-POWDER-100G",
+        "base_price": 450
       }
     ],
     "collections": [
@@ -259,8 +273,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 500,
-        "sku": "IMUS-HUSN-E-YOUSUF-POWDER-100G"
+        "price": 600,
+        "sku": "IMUS-HUSN-E-YOUSUF-POWDER-100G",
+        "base_price": 500
       }
     ],
     "collections": [
@@ -277,8 +292,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 600,
-        "sku": "IMUS-BADAM-ALMOND-POWDER-100G"
+        "price": 700,
+        "sku": "IMUS-BADAM-ALMOND-POWDER-100G",
+        "base_price": 600
       }
     ],
     "collections": [
@@ -295,8 +311,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 500,
-        "sku": "IMUS-SAMANDARI-JHAAG-POWDER-100G"
+        "price": 600,
+        "sku": "IMUS-SAMANDARI-JHAAG-POWDER-100G",
+        "base_price": 500
       }
     ],
     "collections": [
@@ -313,8 +330,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 200,
-        "sku": "IMUS-RICE-POWDER-100G"
+        "price": 300,
+        "sku": "IMUS-RICE-POWDER-100G",
+        "base_price": 200
       }
     ],
     "collections": [
@@ -331,8 +349,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 350,
-        "sku": "IMUS-SAFEDA-KASHGARI-100G"
+        "price": 450,
+        "sku": "IMUS-SAFEDA-KASHGARI-100G",
+        "base_price": 350
       }
     ],
     "collections": [
@@ -349,8 +368,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 350,
-        "sku": "IMUS-GREEN-GRAM-MOONG-POWDER-100G"
+        "price": 450,
+        "sku": "IMUS-GREEN-GRAM-MOONG-POWDER-100G",
+        "base_price": 350
       }
     ],
     "collections": [
@@ -367,8 +387,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 350,
-        "sku": "IMUS-MORINGA-POWDER-100G"
+        "price": 450,
+        "sku": "IMUS-MORINGA-POWDER-100G",
+        "base_price": 350
       }
     ],
     "collections": [
@@ -385,8 +406,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 990,
-        "sku": "IMUS-YELLOW-SANDALWOOD-POWDER-100G"
+        "price": 1090,
+        "sku": "IMUS-YELLOW-SANDALWOOD-POWDER-100G",
+        "base_price": 990
       }
     ],
     "collections": [
@@ -403,8 +425,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 450,
-        "sku": "IMUS-HIBISCUS-POWDER-100G"
+        "price": 550,
+        "sku": "IMUS-HIBISCUS-POWDER-100G",
+        "base_price": 450
       }
     ],
     "collections": [
@@ -421,8 +444,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 200,
-        "sku": "IMUS-PHITKRI-POWDER-100G"
+        "price": 300,
+        "sku": "IMUS-PHITKRI-POWDER-100G",
+        "base_price": 200
       }
     ],
     "collections": [
@@ -439,8 +463,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 1999,
-        "sku": "IMUS-ALOE-VERA-POWDER-100G"
+        "price": 2099,
+        "sku": "IMUS-ALOE-VERA-POWDER-100G",
+        "base_price": 1999
       }
     ],
     "collections": [
@@ -457,8 +482,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 1499,
-        "sku": "IMUS-LEMON-PEEL-POWDER-100G"
+        "price": 1599,
+        "sku": "IMUS-LEMON-PEEL-POWDER-100G",
+        "base_price": 1499
       }
     ],
     "collections": [
@@ -475,8 +501,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 1999,
-        "sku": "IMUS-COFFEE-POWDER-100G"
+        "price": 2099,
+        "sku": "IMUS-COFFEE-POWDER-100G",
+        "base_price": 1999
       }
     ],
     "collections": [
@@ -493,8 +520,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 280,
-        "sku": "IMUS-MILK-POWDER-100G"
+        "price": 380,
+        "sku": "IMUS-MILK-POWDER-100G",
+        "base_price": 280
       }
     ],
     "collections": [
@@ -511,8 +539,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 190,
-        "sku": "IMUS-WHITE-KAOLIN-CLAY-100G"
+        "price": 290,
+        "sku": "IMUS-WHITE-KAOLIN-CLAY-100G",
+        "base_price": 190
       }
     ],
     "collections": [
@@ -529,8 +558,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 290,
-        "sku": "IMUS-PINK-KAOLIN-CLAY-100G"
+        "price": 390,
+        "sku": "IMUS-PINK-KAOLIN-CLAY-100G",
+        "base_price": 290
       }
     ],
     "collections": [
@@ -547,8 +577,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 999,
-        "sku": "IMUS-GAINDA-MARIGOLD-POWDER-100G"
+        "price": 1099,
+        "sku": "IMUS-GAINDA-MARIGOLD-POWDER-100G",
+        "base_price": 999
       }
     ],
     "collections": [
@@ -565,8 +596,9 @@
       {
         "weight": "100 g",
         "grams": 100,
-        "price": 899,
-        "sku": "IMUS-KHUS-POWDER-100G"
+        "price": 999,
+        "sku": "IMUS-KHUS-POWDER-100G",
+        "base_price": 899
       }
     ],
     "collections": [
