@@ -13,8 +13,9 @@
   {% assign panel_index = 0 %}
   {% for block in section.blocks %}{% assign group = block.settings.collection %}{% assign selected_products = block.settings.products | default: group.products %}
     {% if selected_products != blank and block.settings.label != blank %}
-      <div class="collection-products" {% if tab_count > 1 %}role="tabpanel" aria-labelledby="Tab-{{ section.id }}-{{ block.id }}"{% else %}role="group" aria-label="{{ block.settings.label | escape }}"{% endif %} id="Panel-{{ section.id }}-{{ block.id }}" {% unless panel_index == 0 %}hidden{% endunless %} {{ block.shopify_attributes }}>
-        <div class="product-grid">
+      <div class="collection-products{% if block.settings.accent == 'skin' %} range-skin{% endif %}" {% if tab_count > 1 %}role="tabpanel" aria-labelledby="Tab-{{ section.id }}-{{ block.id }}"{% else %}role="group" aria-label="{{ block.settings.label | escape }}"{% endif %} id="Panel-{{ section.id }}-{{ block.id }}" {% unless panel_index == 0 %}hidden{% endunless %} {{ block.shopify_attributes }}>
+        {% assign featured_count = selected_products.size | at_most: section.settings.limit %}
+        <div class="product-grid{% if featured_count < 4 %} product-grid--compact{% endif %}">
           {% for item in selected_products limit: section.settings.limit %}{% render 'ts-product-card', product: item %}{% endfor %}
         </div>
         {% if section.settings.show_view_all and group != blank %}
@@ -116,6 +117,26 @@
           "label": "Button text",
           "default": "View all products",
           "info": "The button opens the collection selected above."
+        },
+        {
+          "type": "header",
+          "content": "Category appearance"
+        },
+        {
+          "type": "select",
+          "id": "accent",
+          "label": "Accent",
+          "options": [
+            {
+              "value": "brand",
+              "label": "Brand green"
+            },
+            {
+              "value": "skin",
+              "label": "Soft pink"
+            }
+          ],
+          "default": "brand"
         }
       ]
     }

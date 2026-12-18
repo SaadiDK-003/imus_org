@@ -1,5 +1,10 @@
 {
   "current": {
+    "client_branding": true,
+    "accent_color": "#24613f",
+    "brand_gold_color": "#efa249",
+    "brand_header_color": "#fffefa",
+    "brand_footer_color": "#123b2b",
     "sections": {
       "ts-faq": {
         "type": "ts-faq",
@@ -47,14 +52,12 @@
       },
       "ts-about": {
         "type": "ts-about",
-        "blocks": {},
-        "block_order": [],
         "settings": {
           "heading": "Herbs for Your Everyday Rituals",
           "text": "<p>Imus Organics brings together herbs, powders and everyday care essentials.</p><p>Explore our herb powder range, including Neem, Rose Petal, Moringa and more. Browse each product for its price and available pack sizes.</p>",
+          "use_starter_image": true,
           "label": "Explore Herbs",
-          "link": "/collections/herbs",
-          "use_starter_image": true
+          "link": "/collections/herbs"
         }
       },
       "ts-cart-drawer": {
@@ -70,10 +73,6 @@
         "settings": {}
       }
     },
-    "client_branding": true,
-    "accent_color": "#24613f",
-    "brand_gold_color": "#efa249",
-    "brand_header_color": "#fffefa",
-    "brand_footer_color": "#123b2b"
+    "cart_empty_text": "Explore herbs, skin care and hair oil for your everyday routine."
   }
 }

@@ -1,8 +1,42 @@
-<div class="container section-space" data-recommendations="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=4&intent=related">{% if section.settings.heading != blank %}<h2 class="section-title">{{ section.settings.heading | escape }}</h2>{% endif %}<div class="product-grid">{% if recommendations.performed? and recommendations.products_count > 0 %}{% for item in recommendations.products %}{% render 'ts-product-card', product: item %}{% endfor %}{% else %}{% assign related = section.settings.collection %}{% for item in related.products limit: 5 %}{% unless item.id == product.id %}{% render 'ts-product-card', product: item %}{% endunless %}{% endfor %}{% endif %}</div></div>
+{% liquid
+  assign related = section.settings.collection
+  assign candidates = related.products
+  if section.settings.same_collection == false and recommendations.performed? and recommendations.products_count > 0
+    assign candidates = recommendations.products
+  endif
+  assign related_count = 0
+%}
+{% capture related_cards %}
+  {% for item in candidates %}
+    {% unless item.id == product.id %}
+      {% render 'ts-product-card', product: item %}
+      {% assign related_count = related_count | plus: 1 %}
+      {% if related_count == 4 %}{% break %}{% endif %}
+    {% endunless %}
+  {% endfor %}
+{% endcapture %}
+{% assign related_cards = related_cards | strip %}
+{% if related_cards != blank %}
+  <div class="container section-space" {% unless section.settings.same_collection %}data-recommendations="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=4&intent=related"{% endunless %}>
+    {% if section.settings.heading != blank %}<h2 class="section-title">{{ section.settings.heading | escape }}</h2>{% endif %}
+    <div class="product-grid{% if related_count < 3 %} product-grid--compact{% endif %}">{{ related_cards }}</div>
+  </div>
+{% endif %}
 {% schema %}
 {
   "name": "Related products",
   "settings": [
+    {
+      "type": "header",
+      "content": "Product selection"
+    },
+    {
+      "type": "checkbox",
+      "id": "same_collection",
+      "label": "Only show the selected collection",
+      "default": true,
+      "info": "Keep recommendations in the same range. Hide this section when there are no other products."
+    },
     {
       "type": "text",
       "id": "heading",

@@ -1,9 +1,14 @@
+{% doc %}
+  Render a product card using live product media, prices, and size options.
+  @param {product} product - Product to display.
+{% enddoc %}
 {% if product != blank %}
-  <article class="product-card" data-product-handle="{{ product.handle }}">
+  <article class="product-card{% if product.tags contains 'Skin Care' %} product-card--skin{% elsif product.tags contains 'Hair Oil' %} product-card--oil{% endif %}" data-product-handle="{{ product.handle }}">
     <div class="product-card__media">
       <a href="{{ product.url }}" aria-label="{{ product.title | escape }}">
         {% render 'ts-media', image: product.featured_image, alt: product.title, width: 800, height: 1000, sizes: '(min-width: 990px) 25vw, 50vw' %}
-        {% if product.images[1] != blank %}{% render 'ts-media', image: product.images[1], alt: product.title, width: 800, height: 1000, class: 'product-card__alternate', sizes: '(min-width: 990px) 25vw, 50vw' %}{% endif %}
+        {% assign alternate_alt = product.images[1].alt | downcase %}
+        {% if product.images[1] != blank %}{% unless alternate_alt contains 'how to use' %}{% render 'ts-media', image: product.images[1], alt: product.title, width: 800, height: 1000, class: 'product-card__alternate', sizes: '(min-width: 990px) 25vw, 50vw' %}{% endunless %}{% endif %}
       </a>
       {% if product.available == false %}<span class="badge badge--sold-out">Sold out</span>{% elsif product.compare_at_price > product.price %}
         {% assign saving = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
@@ -19,6 +24,9 @@
       {% assign rating = product.metafields.custom.demo_rating.value %}
       {% if rating != blank %}<div class="rating" aria-label="Demo rating: {{ rating }} out of 5"><span class="rating-stars" style="--rating:{{ rating | times: 20 }}%" aria-hidden="true">★★★★★</span></div>{% endif %}
       <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+      {% assign size_option = product.options_with_values | first %}
+      {% assign option_name = size_option.name | downcase %}
+      {% if option_name == 'size' or option_name == 'weight' %}<p class="product-card__size">{% if size_option.values.size == 1 %}{{ size_option.values | first | escape }}{% else %}{{ size_option.values.size }} sizes available{% endif %}</p>{% endif %}
       {% render 'ts-price', product: product %}
     </div>
   </article>

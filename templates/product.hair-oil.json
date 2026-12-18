@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "settings": {
+        "plain_swatch_products": [],
+        "shipping_page": "shipping-returns",
+        "privacy_page": "privacy-policy",
+        "appearance": "brand"
+      }
+    },
+    "related": {
+      "type": "ts-recommendations",
+      "settings": {
+        "collection": "hair-oil",
+        "heading": "More From Our Hair Oil Range",
+        "same_collection": true
+      }
+    },
+    "faq": {
+      "type": "ts-faq",
+      "blocks": {
+        "0": {
+          "type": "question",
+          "settings": {
+            "question": "Which sizes are available?",
+            "answer": "Choose from the available sizes shown on the product page. The selected size determines the price and available stock."
+          }
+        },
+        "1": {
+          "type": "question",
+          "settings": {
+            "question": "How should I store this product?",
+            "answer": "Keep the container securely closed in a cool, dry place away from direct sunlight. Follow the storage instructions on the product label."
+          }
+        },
+        "2": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I find usage instructions?",
+            "answer": "Read the product description and packaging for directions specific to this product. Contact our team if you need more information before ordering."
+          }
+        },
+        "3": {
+          "type": "question",
+          "settings": {
+            "question": "How can I ask about delivery or an order?",
+            "answer": "Contact our team with the product name or your order number for help with delivery and order questions."
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "settings": {
+        "heading": "About Our Hair Oil",
+        "help_text": "Our team can help with product details and order questions.",
+        "help_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related",
+    "faq"
+  ]
+}

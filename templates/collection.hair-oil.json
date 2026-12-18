@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "collection",
+      "settings": {
+        "appearance": "brand"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -6,12 +6,12 @@
         "0": {
           "type": "slide",
           "settings": {
-            "eyebrow": "PLANT OILS",
-            "heading": "Botanical Oils\nfor Everyday Care",
+            "eyebrow": "HAIR OIL",
+            "heading": "Botanical Hair Oil\nfor Everyday Care",
             "fallback": "imus-hero-oil.webp",
             "mobile_fallback": "imus-hero-oil-mobile.webp",
             "label": "Shop now",
-            "link": "/collections/all"
+            "link": "/collections/hair-oil"
           }
         },
         "1": {
@@ -22,7 +22,7 @@
             "fallback": "imus-hero-herbal.webp",
             "mobile_fallback": "imus-hero-herbal-mobile.webp",
             "label": "Shop now",
-            "link": "/collections/all"
+            "link": "/collections/herbs"
           }
         },
         "2": {
@@ -33,7 +33,7 @@
             "fallback": "imus-hero-skin-care.webp",
             "mobile_fallback": "imus-hero-skin-care-mobile.webp",
             "label": "Shop now",
-            "link": "/collections/all"
+            "link": "/collections/skin-care"
           }
         }
       },
@@ -104,13 +104,33 @@
             ],
             "view_all_label": "View all herbs"
           }
+        },
+        "skin": {
+          "type": "tab",
+          "settings": {
+            "label": "Skin Care",
+            "collection": "skin-care",
+            "view_all_label": "View all skin care",
+            "accent": "skin"
+          }
+        },
+        "hair": {
+          "type": "tab",
+          "settings": {
+            "label": "Hair Oil",
+            "collection": "hair-oil",
+            "view_all_label": "View all hair oil",
+            "accent": "brand"
+          }
         }
       },
       "block_order": [
+        "skin",
+        "hair",
         "0"
       ],
       "settings": {
-        "heading": "Explore Our Herb Range",
+        "heading": "Explore Our Collections",
         "limit": 4,
         "show_view_all": true
       }
@@ -119,8 +139,8 @@
       "type": "ts-about",
       "settings": {
         "eyebrow": "IMUS ORGANICS",
-        "heading": "Herbs for Your Everyday Rituals",
-        "text": "<p>Imus Organics brings together herbs, powders and everyday care essentials.</p><p>Explore our herb powder range, including Neem, Rose Petal, Moringa and more. Browse each product for its price and available pack sizes.</p>",
+        "heading": "Care for Your Everyday Rituals",
+        "text": "<p>Discover herbs, skin care and hair oil from Imus Organics, brought together for your everyday care routine.</p><p>Explore our herbal powders, Pearl White Powder Face Wash and Hair Oil. Each product page shows its available sizes, current price and product details.</p>",
         "label": "Our Story",
         "link": "/pages/about-us",
         "use_starter_image": true

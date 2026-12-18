@@ -1,3 +1,4 @@
+<div class="range-page{% if section.settings.appearance == 'skin' %} range-skin{% endif %}" style="--range-accent: {{ section.settings.accent_color }}; --range-pale: {{ section.settings.accent_background }}">
 {% render 'ts-breadcrumbs', title: collection.title %}
 <div class="container section-space" data-collection-section="{{ section.id }}"><div class="collection-toolbar"><button class="mobile-filter-button" data-filter-open>{% render 'ts-icon', name: 'filter' %} Filter</button><div class="grid-controls" role="group" aria-label="Products per row">
   <span class="grid-controls__label">Products per row</span>
@@ -19,11 +20,16 @@
 <div class="collection-layout"><aside class="collection-sidebar" aria-label="Filter products"><button class="icon-button filter-close" data-filter-close aria-label="Close filters">{% render 'ts-icon', name: 'close' %}</button><form id="CollectionFilters" class="filter-form" action="{{ collection.url }}" method="get">
 {% for filter in collection.filters %}<details open><summary>{{ filter.label | escape }}</summary>{% case filter.type %}{% when 'list' or 'boolean' %}{% for value in filter.values %}<label><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}><span>{{ value.label | escape }}</span><span>({{ value.count }})</span></label>{% endfor %}{% when 'price_range' %}<div class="price-filter"><label>From<input name="{{ filter.min_value.param_name }}" type="number" min="0" step="1" {% if filter.min_value.value %}value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %} placeholder="0"></label><label>To<input name="{{ filter.max_value.param_name }}" type="number" min="0" step="1" {% if filter.max_value.value %}value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %} placeholder="{{ filter.range_max | divided_by: 100.0 }}"></label></div>{% endcase %}</details>{% endfor %}
 <button type="submit" class="button button--outline">Apply filters</button><a class="text-link" href="{{ collection.url }}">Clear all</a></form></aside>
-<div><div class="active-filters">{% for filter in collection.filters %}{% for value in filter.active_values %}<a href="{{ value.url_to_remove }}">{{ value.label | escape }} ×</a>{% endfor %}{% if filter.type == 'price_range' %}{% if filter.min_value.value != nil or filter.max_value.value != nil %}<a href="{{ filter.url_to_remove }}">Price ×</a>{% endif %}{% endif %}{% endfor %}</div>{% paginate collection.products by section.settings.products_per_page %}<div class="product-grid">{% for item in collection.products %}{% render 'ts-product-card', product: item %}{% else %}<div class="empty-state">{% if collection.all_products_count == 0 %}<h2>This range is coming soon</h2><p>Explore our herb powders while we prepare this collection.</p><a class="button" href="{{ routes.root_url }}collections/herbs">Explore Herbs</a>{% else %}<h2>No products found</h2><p>Try removing a filter to see more products.</p><a class="button" href="{{ collection.url }}">Clear filters</a>{% endif %}</div>{% endfor %}</div>{% render 'ts-pagination', paginate: paginate %}{% endpaginate %}{% if collection.description != blank %}<div class="rte collection-description">{{ collection.description }}</div>{% endif %}</div></div></div>
+<div><div class="active-filters">{% for filter in collection.filters %}{% for value in filter.active_values %}<a href="{{ value.url_to_remove }}">{{ value.label | escape }} ×</a>{% endfor %}{% if filter.type == 'price_range' %}{% if filter.min_value.value != nil or filter.max_value.value != nil %}<a href="{{ filter.url_to_remove }}">Price ×</a>{% endif %}{% endif %}{% endfor %}</div>{% paginate collection.products by section.settings.products_per_page %}<div class="product-grid{% if collection.products_count < 3 %} product-grid--compact{% endif %}">{% for item in collection.products %}{% render 'ts-product-card', product: item %}{% else %}<div class="empty-state">{% if collection.all_products_count == 0 %}<h2>This range is coming soon</h2><p>Explore our herb powders while we prepare this collection.</p><a class="button" href="{{ routes.root_url }}collections/herbs">Explore Herbs</a>{% else %}<h2>No products found</h2><p>Try removing a filter to see more products.</p><a class="button" href="{{ collection.url }}">Clear filters</a>{% endif %}</div>{% endfor %}</div>{% render 'ts-pagination', paginate: paginate %}{% endpaginate %}{% if collection.description != blank %}<div class="rte collection-description">{{ collection.description }}</div>{% endif %}</div></div></div>
+</div>
 {% schema %}
 {
   "name": "Collection products",
   "settings": [
+    {
+      "type": "header",
+      "content": "Product grid"
+    },
     {
       "type": "range",
       "id": "products_per_page",
@@ -32,6 +38,40 @@
       "max": 32,
       "step": 4,
       "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Category appearance"
+    },
+    {
+      "type": "select",
+      "id": "appearance",
+      "label": "Appearance",
+      "options": [
+        {
+          "value": "brand",
+          "label": "Brand green"
+        },
+        {
+          "value": "skin",
+          "label": "Skin care accent"
+        }
+      ],
+      "default": "brand"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Skin care accent",
+      "default": "#84354d",
+      "visible_if": "{{ section.settings.appearance == 'skin' }}"
+    },
+    {
+      "type": "color",
+      "id": "accent_background",
+      "label": "Skin care background",
+      "default": "#fbedf1",
+      "visible_if": "{{ section.settings.appearance == 'skin' }}"
     }
   ],
   "presets": [
