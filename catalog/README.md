@@ -46,13 +46,17 @@ An isolated draft product verified two sizes: price, SKU, hidden variant ID, ima
 
 Delivery charges are native Shopify settings, separate from product prices and the theme:
 
-- Karachi local delivery: PKR 250 per order, with no minimum order amount.
+- Karachi delivery: PKR 250 per order, with no minimum order amount.
 - Standard delivery across Pakistan: PKR 350 per order.
 - The previous PKR 4,619 rate and its Urdu label were replaced with PKR 350 and `Standard delivery`.
 
 The store uses market-driven shipping. Edit the active standard rate in the [Pakistan market](https://admin.shopify.com/store/imusorganics-1jg50cri/markets/66143813874#shipping). The legacy General shipping profile also contains the corrected PKR 350 rate so it remains correct if the store switches back to profiles.
 
-Manage Karachi in [local delivery settings](https://admin.shopify.com/store/imusorganics-1jg50cri/settings/shipping/local_delivery/97322762482). Its postal-code rules are `74*`, `75*`, `074*`, `075*`, with `74000` also explicitly listed. These cover the Karachi postcode ranges in the [Pakistan Post directory](https://www.pakpost.gov.pk/postcodes.php). The customer-facing method is Shopify's `Local Delivery`; eligible Karachi addresses receive the PKR 250 option alongside standard delivery. Enter the correct postcode at checkout.
+Both ordinary shipping rates are active in the Pakistan market and apply to all products from Shop location. Keep that origin location assigned to each rate group when editing rates; a group with no origin does not appear at checkout.
+
+[SO: Shipping Rules](https://admin.shopify.com/store/imusorganics-1jg50cri/apps/so-shipping-rules/app/rules) has one active rule, `Pakistan shipping: Karachi 250, other cities 350` (ID `d793c8e4-9122-4dfa-b021-8892205f6b4d`). Shipping city `is one of` Karachi shows only `Karachi delivery`; otherwise it shows only `Standard delivery`. The action matches delivery method titles, so update the rule if either native rate is renamed. No paid subscription was accepted.
+
+Native [Local Delivery](https://admin.shopify.com/store/imusorganics-1jg50cri/settings/shipping/local_delivery/97322762482) is disabled. Customers now receive one ordinary shipping method automatically, without choosing Local Delivery or entering its second mobile number. The usual address phone field remains optional. Karachi eligibility uses the city rather than the postcode.
 
 ## Verified checkout examples
 
@@ -60,8 +64,9 @@ For one 100 g Neem Powder at PKR 400:
 
 | Destination | Delivery | Total |
 | --- | ---: | ---: |
-| Karachi, 74000, local delivery | PKR 250 | PKR 650 |
+| Karachi, 74000, only Karachi delivery | PKR 250 | PKR 650 |
+| karachi, no postcode, only Karachi delivery | PKR 250 | PKR 650 |
 | Lahore, 54000 | PKR 350 | PKR 750 |
 | Hyderabad, 71000 | PKR 350 | PKR 750 |
 
-These were checkout rate checks only. No order was placed, and the test cart was cleared.
+Each destination returned exactly one shipping option. The checkout UI confirmed only the ordinary optional address phone field. These were checkout rate checks only. No order was placed, and the test address and cart were cleared. See `previews/karachi-shipping-checkout.jpg` for the lowercase-city/no-postcode check.
