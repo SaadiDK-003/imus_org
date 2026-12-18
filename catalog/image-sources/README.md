@@ -2,7 +2,7 @@
 
 The oil photo is the client's original photo, converted to WebP. The two skin care photos were edited using the built-in image generation tool to match the pink range while retaining product packaging. The powder color matches the client's later beige-powder offer image; the confirmed sale size is 125 g.
 
-Optimized files are in assets/imus-product-hair-oil.webp, assets/imus-product-pearl-white-powder-face-wash.webp, and assets/imus-product-herbal-skin-brightening-powder.webp. Shopify-hosted media references are recorded in catalog/products.json. The face wash usage graphic is secondary media only and does not replace the product photo on card hover.
+Optimized files are in assets/imus-product-hair-oil.webp, assets/imus-product-pearl-white-powder-face-wash.webp, and assets/imus-product-herbal-skin-brightening-powder.webp. Shopify-hosted media references are recorded in catalog/products.json. Product cards show the second Shopify product image on hover, including the face wash usage graphic. Reorder product media in Shopify admin to change the main and hover images.
 
 ## Editing prompts
 
