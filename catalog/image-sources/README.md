@@ -4,6 +4,8 @@ The oil photo is the client's original photo, converted to WebP. The two skin ca
 
 Optimized files are in assets/imus-product-hair-oil.webp, assets/imus-product-pearl-white-powder-face-wash.webp, and assets/imus-product-herbal-skin-brightening-powder.webp. Shopify-hosted media references are recorded in catalog/products.json. Product cards show the second Shopify product image on hover, including the face wash usage graphic. Reorder product media in Shopify admin to change the main and hover images.
 
+Card image frames are square across collections, recommendations, and homepage products. The square face wash photograph and usage graphic fill the same frame completely, without clipping the graphic, empty bands, or a layout shift on hover.
+
 ## Editing prompts
 
 ### facewash

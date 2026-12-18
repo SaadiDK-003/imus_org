@@ -17,7 +17,7 @@
 .product-card h3 { font-size: 15.75px; line-height: 20.475px; margin-bottom: 10px; }
 .product-card .price { font-size: 18px; line-height: 27px; gap: 10px; }
 .product-card .price s { font-size: 14px; line-height: 21px; }
-.product-card__media { aspect-ratio: .8; }
+.product-card__media { aspect-ratio: 1; }
 .product-card__media>a:first-child { aspect-ratio: auto; height: 100%; }
 .product-card__alternate { height: 100%!important; bottom: 0; }
 .product-card__actions { top: 15px; right: 15px; gap: 7px; }
