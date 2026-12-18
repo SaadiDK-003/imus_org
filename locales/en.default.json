@@ -17,7 +17,9 @@
     "checkout": "Checkout",
     "title": "Cart",
     "update": "Update",
-    "remove": "Remove"
+    "remove": "Remove",
+    "updating": "Updating\u2026",
+    "removing": "Removing\u2026"
   },
   "customers": {
     "login": {
@@ -54,5 +56,9 @@
     "explore_collection": "Explore {{ category }}",
     "choose_category": "Choose a product category",
     "empty_collection": "No products in this collection yet."
+  },
+  "products": {
+    "choose_options": "Choose options",
+    "choose_options_for": "Choose options for {{ product }}"
   }
 }

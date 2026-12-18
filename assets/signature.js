@@ -138,15 +138,41 @@
       }
     });
   }
+  const pendingCartLines = new Set();
+  function setCartLineBusy(key, quantity, busy) {
+    $$('[data-cart-line]').filter(line => line.dataset.cartLine === key).forEach(line => {
+      if (busy) line.setAttribute('aria-busy','true');
+      else line.removeAttribute('aria-busy');
+      const status = $('[data-cart-line-status]',line);
+      if (status) status.textContent = busy ? (quantity === 0 ? line.dataset.removingLabel : line.dataset.updatingLabel) : '';
+      const pending = $('.cart-line__pending',line);
+      if (pending) pending.hidden = !busy;
+    });
+  }
   function changeCart(key, quantity) {
+    if (pendingCartLines.has(key)) return cartQueue;
+    pendingCartLines.add(key);
+    setCartLineBusy(key,quantity,true);
     cartQueue = cartQueue.catch(() => {}).then(async () => {
-      const nodes = $$('[data-cart-content] input, [data-cart-content] button, [data-cart-content] textarea');
-      nodes.forEach(el => el.disabled = true);
+      setCartLineBusy(key,quantity,true);
+      const nodes = $$('[data-cart-content] input, [data-cart-content] button, [data-cart-content] textarea').map(el => [el,el.disabled]);
+      const removeLinks = $$('[data-cart-remove]');
+      nodes.forEach(([el]) => el.disabled = true);
+      removeLinks.forEach(el => el.setAttribute('aria-disabled','true'));
       try {
         const cart = await requestJSON(`${root}cart/change.js`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:key,quantity,sections:cartSectionIds(),sections_url:location.pathname})});
         if (!renderCart(cart.sections,cart)) await refreshCart(cart);
-      } catch (error) { toast(error.message); await refreshCart().catch(() => {}); }
-      finally { nodes.forEach(el => el.disabled = false); }
+      } catch (error) {
+        toast(error.message);
+        await refreshCart().catch(() => {
+          $$('[data-cart-quantity]').filter(input => input.dataset.cartQuantity === key).forEach(input => input.value = input.defaultValue);
+        });
+      } finally {
+        pendingCartLines.delete(key);
+        setCartLineBusy(key,quantity,false);
+        nodes.forEach(([el,disabled]) => el.disabled = disabled);
+        removeLinks.forEach(el => el.removeAttribute('aria-disabled'));
+      }
     });
     return cartQueue;
   }
@@ -260,7 +286,7 @@
       const value = Math.max(Number(input.min || 0),Math.min(Number(input.max || 999),Number(input.value || 0) + Number(target.dataset.quantityStep)));
       input.value = value; input.dispatchEvent(new Event('change',{bubbles:true}));
     }
-    if (target.matches('[data-cart-remove]')) { event.preventDefault(); changeCart(target.dataset.cartRemove,0); }
+    if (target.matches('[data-cart-remove]')) { event.preventDefault(); if (target.getAttribute('aria-disabled') !== 'true') changeCart(target.dataset.cartRemove,0); }
     if (target.matches('[data-carousel-step]')) {
       const track = $('[data-carousel-track]',target.closest('[data-carousel]'));
       if (track) {
