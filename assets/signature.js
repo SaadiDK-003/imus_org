@@ -489,7 +489,14 @@
       hero.addEventListener('click',event => { const step = event.target.closest('[data-slide-step]'), dot = event.target.closest('[data-slide-to]'); if (step) show(index+Number(step.dataset.slideStep)); if (dot) show(Number(dot.dataset.slideTo)); });
       pause?.addEventListener('click',()=> { paused = !paused; syncPause(); });
       syncPause();
-      const timer = setInterval(()=> { if (!hero.isConnected) return clearInterval(timer); if (!paused && !document.hidden && !hero.matches(':hover,:focus-within')) show(index+1); },Math.max(3,Number(hero.dataset.slideInterval) || 6)*1000);
+      const hoverPointer = matchMedia('(hover: hover) and (pointer: fine)');
+      const timer = setInterval(()=> {
+        if (!hero.isConnected) return clearInterval(timer);
+        // Touch browsers can retain :hover and focus after a tap. Only mouse hover
+        // and visible keyboard focus should temporarily interrupt automatic playback.
+        const interacting = (hoverPointer.matches && hero.matches(':hover')) || $(':focus-visible',hero);
+        if (!paused && !document.hidden && !interacting) show(index+1);
+      },Math.max(3,Number(hero.dataset.slideInterval) || 6)*1000);
       hero.addEventListener('shopify:block:select',event => { const selected = event.target.closest('[data-slide]'); if (selected && slides.includes(selected)) { paused = true; syncPause(); show(slides.indexOf(selected)); } });
       hero.addEventListener('keydown',event => { if (event.key === 'ArrowRight') show(index+1); if (event.key === 'ArrowLeft') show(index-1); });
     });

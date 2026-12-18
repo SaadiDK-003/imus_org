@@ -45,6 +45,7 @@
       "settings": {
         "autoplay": true,
         "interval": 5,
+        "show_play_pause_button": false,
         "show_navigation": true
       }
     },
