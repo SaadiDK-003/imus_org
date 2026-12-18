@@ -229,8 +229,12 @@
     const lookbook = button.closest('[data-lookbook]'), index = Number(button.dataset.lookbookIndex);
     const track = $('[data-lookbook-track]',lookbook), panels = $$('[data-lookbook-product]',lookbook);
     if (track && panels[index]) {
-      panels.forEach((panel,i)=>panel.style.order=(i-index+panels.length)%panels.length);
-      track.scrollTo({left:0,behavior:'instant'});
+      if (lookbook.hasAttribute('data-lookbook-single')) {
+        panels.forEach((panel,i) => { panel.hidden = i !== index; });
+      } else {
+        panels.forEach((panel,i)=>panel.style.order=(i-index+panels.length)%panels.length);
+        track.scrollTo({left:0,behavior:'instant'});
+      }
       if (!reducedMotion.matches) track.animate([{opacity:.45},{opacity:1}],{duration:250,easing:'ease-out'});
     }
     $$('[data-lookbook-index]',lookbook).forEach(el => el.setAttribute('aria-pressed',String(Number(el.dataset.lookbookIndex) === index)));
@@ -560,6 +564,7 @@
       if (track.dataset.bound) return; track.dataset.bound = 'true';
       const lookbook = track.closest('[data-lookbook]');
       lookbook.addEventListener('shopify:block:select',event => { const panel = event.target.closest('[data-lookbook-product]'); const index = $$('[data-lookbook-product]',track).indexOf(panel); const button = $$('[data-lookbook-index]',lookbook).find(item => Number(item.dataset.lookbookIndex) === index); if (button) chooseLookbook(button); });
+      if (lookbook.hasAttribute('data-lookbook-single')) return;
       track.addEventListener('scroll',()=> {
         const panels = $$('[data-lookbook-product]',track);
         const index = panels.reduce((best,panel,i)=>Math.abs(panel.getBoundingClientRect().left-track.getBoundingClientRect().left)<Math.abs(panels[best].getBoundingClientRect().left-track.getBoundingClientRect().left)?i:best,0);

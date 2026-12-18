@@ -131,8 +131,7 @@
 }
 .product-card--skin .product-card__media { background: #fbedf1; }
 .product-card--oil .product-card__media { background: #eef3e8; }
-.product-card--skin .product-card__media img,
-.product-card--oil .product-card__media img,
+.product-card__media img { object-fit: cover; }
 .product-gallery__main { object-fit: contain; }
 .product-card__size {
   margin: 0 0 8px;

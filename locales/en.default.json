@@ -48,5 +48,11 @@
     "submit": "Search",
     "no_results_html": "No results found for {{ terms }}",
     "results_for_html": "{{ count }} results found for {{ terms }}"
+  },
+  "shoppable_rituals": {
+    "show_category": "Explore {{ category }}",
+    "explore_collection": "Explore {{ category }}",
+    "choose_category": "Choose a product category",
+    "empty_collection": "No products in this collection yet."
   }
 }

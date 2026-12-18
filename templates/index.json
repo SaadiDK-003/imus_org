@@ -88,69 +88,66 @@
         "show_count": true
       }
     },
-    "bestsellers": {
-      "type": "ts-product-tabs",
+    "story": {
+      "type": "ts-shoppable-rituals",
+      "settings": {
+        "eyebrow": "SHOP BY CATEGORY",
+        "heading": "Find Your Everyday Ritual",
+        "text": "Choose a circle to explore herbs, skin care and hair oil.",
+        "use_starter_image": true,
+        "image_alt": "Herbal powders and leaves, blush skin care ingredients, and golden botanical oil arranged on warm stone."
+      },
       "blocks": {
-        "0": {
-          "type": "tab",
+        "herbs": {
+          "type": "collection",
           "settings": {
-            "label": "Herbs",
             "collection": "herbs",
+            "label": "Herbs",
+            "x": 18,
+            "y": 56,
+            "description": "Explore botanical powders for your everyday care rituals.",
+            "view_all_label": "Explore herbs",
             "products": [
               "neem-powder",
-              "rose-petal-powder",
-              "moringa-powder",
-              "multani-mitti"
-            ],
-            "view_all_label": "View all herbs"
+              "moringa-powder"
+            ]
           }
         },
         "skin": {
-          "type": "tab",
+          "type": "collection",
           "settings": {
-            "label": "Skin Care",
             "collection": "skin-care",
-            "view_all_label": "View all skin care",
-            "accent": "skin"
+            "label": "Skin Care",
+            "x": 49,
+            "y": 56,
+            "description": "Discover our powder face wash and herbal brightening powder.",
+            "view_all_label": "Explore skin care",
+            "products": []
           }
         },
-        "hair": {
-          "type": "tab",
+        "oil": {
+          "type": "collection",
           "settings": {
-            "label": "Hair Oil",
             "collection": "hair-oil",
-            "view_all_label": "View all hair oil",
-            "accent": "brand"
+            "label": "Hair Oil",
+            "x": 84,
+            "y": 35,
+            "description": "Explore botanical oil for your everyday hair care routine.",
+            "view_all_label": "Explore hair oil",
+            "products": []
           }
         }
       },
       "block_order": [
+        "herbs",
         "skin",
-        "hair",
-        "0"
-      ],
-      "settings": {
-        "heading": "Explore Our Collections",
-        "limit": 4,
-        "show_view_all": true
-      }
-    },
-    "story": {
-      "type": "ts-about",
-      "settings": {
-        "eyebrow": "IMUS ORGANICS",
-        "heading": "Care for Your Everyday Rituals",
-        "text": "<p>Discover herbs, skin care and hair oil from Imus Organics, brought together for your everyday care routine.</p><p>Explore our herbal powders, Pearl White Powder Face Wash and Hair Oil. Each product page shows its available sizes, current price and product details.</p>",
-        "label": "Our Story",
-        "link": "/pages/about-us",
-        "use_starter_image": true
-      }
+        "oil"
+      ]
     }
   },
   "order": [
     "hero",
     "categories",
-    "bestsellers",
     "story"
   ]
 }

@@ -28,17 +28,20 @@ The importer accepts `--handles` and `--output` for targeted additions. `catalog
 
 ## Theme editor organization
 
-- Homepage → Featured collections: collection tabs, selected products, view-all labels, and category accent are grouped separately. Skin Care, Hair Oil, and Herbs share one compact product section.
+- The homepage product tabs and story image are combined into one interactive category section, avoiding a second repeated product grid.
 - Product templates → Product information → Category appearance: choose Brand green or Skin care accent and edit accent/background colors.
 - Collection templates → Collection products → Category appearance: equivalent controls for the collection page.
 - Related products → Product selection: same-collection recommendations by default; the section hides when no other product exists.
 - Product FAQ blocks remain editable in the corresponding category template.
+- Homepage → Shop everyday rituals: heading and introduction, shoppable scene and image description, then category hotspot blocks. Each block groups the collection, category introduction, optional featured products, Explore collection button, and circle position. Leave featured products blank to show up to two products from that collection automatically; Hair Oil currently has one. The same composition is retained across screens; the selected category appears beside the image on desktop and below on smaller screens.
 
 Original header, banners, fonts, buttons, and footer design are retained. The two new skin care product images use pink backgrounds. See `image-sources/README.md` for source photos and editing prompts.
 
+Product card photographs fill their image frames with `object-fit: cover`, removing the empty strips created by fitting portrait oil media inside square product cards. The shoppable section reuses native product cards and live Shopify prices, sizes, availability, quick view, and wishlist controls.
+
 ## Validation
 
-Theme checks and Shopify Liquid/schema validation pass. The importer regression suite covers future sizes, exact final prices, separate volume/mass, targeted exports, legacy gram packs, and secondary media. Local browser checks cover 320, 360, 390, 768, 1024, and 1440 px layouts, category tabs and view-all links, product pages, quick view, and adding/removing the 60 g face wash from the cart.
+Theme checks and Shopify Liquid/schema validation pass. The importer regression suite covers future sizes, exact final prices, separate volume/mass, targeted exports, legacy gram packs, and secondary media. Local browser checks cover responsive layouts, product pages, quick view, and adding/removing the 60 g face wash from the cart. The combined category section was verified at 320, 390, 768, 1024, and 1440 px: no horizontal overflow, one active category panel, correct product selections, Explore collection links, full-frame card images, keyboard Enter/Space, and the 60 g / PKR 750 face wash quick view.
 
 An isolated draft product verified two sizes: price, SKU, hidden variant ID, image, and variant URL changed together and returned correctly to the first size. That development product was archived after the check. No test order was placed.
 

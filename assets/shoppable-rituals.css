@@ -1,0 +1,57 @@
+.shoppable-rituals-section { padding-block: 32px 72px; }
+.shoppable-rituals { padding: clamp(20px, 3vw, 40px); background: #eef3e8; border-radius: 20px; }
+.shoppable-rituals__heading { margin-bottom: 28px; }
+.shoppable-rituals__heading .eyebrow { letter-spacing: 2px; margin-bottom: 12px; }
+.shoppable-rituals__heading h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.2; margin-bottom: 14px; }
+.shoppable-rituals__heading > p:last-child { margin-bottom: 0; color: var(--muted); }
+.shoppable-rituals__layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.shoppable-rituals__scene { position: relative; border-radius: 12px; overflow: hidden; }
+.shoppable-rituals__scene > img { display: block; width: 100%; height: auto; }
+.shoppable-rituals__spot { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: 44px; height: 44px; display: grid; place-items: center; border: 3px solid #fff; border-radius: 50%; color: #123b2b; background: #fffffff0; font-size: 15px; font-weight: 700; box-shadow: 0 0 0 5px #ffffff50, 0 2px 10px #0002; transition: background .2s, color .2s; }
+.shoppable-rituals__spot[aria-pressed=true] { color: #fff; background: #24613f; }
+.shoppable-rituals__spot:hover { background: #123b2b; color: #fff; }
+.shoppable-rituals__spot:focus-visible, .shoppable-rituals__choices button:focus-visible { outline: 2px solid #123b2b; outline-offset: 6px; }
+.shoppable-rituals__products { min-width: 0; width: 100%; max-width: 500px; justify-self: center; }
+.shoppable-rituals [data-lookbook-product][hidden] { display: none; }
+.shoppable-rituals__category { text-align: center; font-size: 27px; margin-bottom: 10px; }
+.shoppable-rituals__description { text-align: center; color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 22px; }
+.shoppable-rituals__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.shoppable-rituals__grid--single { grid-template-columns: minmax(0, 240px); justify-content: center; }
+.shoppable-rituals .product-card__media, .shoppable-rituals .product-card__media > a:first-child { aspect-ratio: 1; }
+.shoppable-rituals .product-card__media img { object-fit: cover; }
+.shoppable-rituals .product-card__info { padding-bottom: 10px; }
+.shoppable-rituals__link { display: flex; width: fit-content; margin: 0 auto; align-items: center; gap: 10px; min-height: 48px; margin-top: 18px; padding-inline: 24px; }
+.shoppable-rituals__link .icon { width: 18px; height: 18px; }
+.shoppable-rituals__choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.shoppable-rituals__choices button { display: flex; align-items: center; gap: 9px; border: 1px solid #c7d7c0; border-radius: 30px; padding: 7px 18px 7px 9px; min-height: 44px; font-size: 14px; background: #fffefa; }
+.shoppable-rituals__choices button > span { display: grid; place-items: center; width: 26px; height: 26px; background: #eef3e8; border-radius: 50%; font-size: 12px; font-weight: 700; }
+.shoppable-rituals__choices button[aria-pressed=true] { border-color: #24613f; background: #24613f; color: #fff; }
+.shoppable-rituals__choices button[aria-pressed=true] > span { background: #ffffff26; }
+@media (max-width: 989px) {
+  .shoppable-rituals { display: flex; flex-direction: column; }
+  .shoppable-rituals__layout { display: contents; }
+  .shoppable-rituals__scene { order: 1; }
+  .shoppable-rituals__choices { order: 2; margin: 20px 0 28px; }
+  .shoppable-rituals__products { order: 3; align-self: center; }
+  .shoppable-rituals__spot { width: 40px; height: 40px; }
+}
+@media (max-width: 749px) {
+  .shoppable-rituals-section { padding-block: 16px 44px; }
+  .shoppable-rituals { padding: 16px; border-radius: 16px; display: flex; flex-direction: column; }
+  .shoppable-rituals__heading { margin-bottom: 22px; }
+  .shoppable-rituals__heading h2 { font-size: 28px; }
+  .shoppable-rituals__layout { display: contents; }
+  .shoppable-rituals__scene { order: 1; }
+  .shoppable-rituals__choices { order: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 20px 0 24px; }
+  .shoppable-rituals__choices button { justify-content: center; font-size: 12px; padding: 7px; }
+  .shoppable-rituals__choices button > span { display: none; }
+  .shoppable-rituals__products { order: 3; align-self: center; max-width: none; }
+  .shoppable-rituals__grid { gap: 12px; }
+  .shoppable-rituals__grid--single { grid-template-columns: minmax(0, calc((100% - 12px) / 2)); }
+  .shoppable-rituals__link { width: 100%; justify-content: center; font-size: 12px; }
+  .shoppable-rituals__spot { width: 36px; height: 36px; box-shadow: 0 0 0 3px #ffffff50; }
+  .shoppable-rituals__spot::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shoppable-rituals__spot { transition: none; }
+}
